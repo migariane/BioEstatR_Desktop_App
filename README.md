@@ -36,7 +36,9 @@ curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | b
 3. Espera a que termine. La primera vez instala R si hace falta y los paquetes necesarios (de 5 a 10 minutos).
 4. BioEstatR se abre en tu navegador en `http://127.0.0.1:3838`.
 
-Después de la primera vez, en Windows queda un acceso directo en el escritorio y en Linux una entrada en el menú de aplicaciones, ambos con el icono de BioEstatR. En macOS, BioEstatR queda en Aplicaciones y Launchpad.
+Después de la primera vez, BioEstatR se abre con doble clic en su icono del escritorio, en los tres sistemas.
+
+Los paquetes de R se instalan con versiones fijas, probadas con la app, en una biblioteca propia de BioEstatR. Si actualizas tus paquetes de R o los de otro proyecto, la app no se ve afectada, y si alguno se daña, se repara solo al arrancar.
 
 ### Requisitos
 
@@ -81,7 +83,9 @@ curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | b
 3. Wait for it to finish. The first run installs R if needed, plus the required packages (5 to 10 minutes).
 4. BioEstatR opens in your browser at `http://127.0.0.1:3838`.
 
-After the first run, Windows gets a desktop shortcut and Linux an applications menu entry, both with the BioEstatR icon. On macOS, BioEstatR stays in Applications and Launchpad.
+After the first run, BioEstatR opens by double-clicking its desktop icon, on all three systems.
+
+R packages are installed at fixed versions, tested with the app, in BioEstatR's own library. Updating your R packages, or those of another project, doesn't affect the app, and a damaged package is repaired automatically at start-up.
 
 ### Requirements
 

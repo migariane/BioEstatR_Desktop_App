@@ -1,31 +1,115 @@
 # BioEstatR: instala lo que falte y abre la aplicacion en el navegador.
 # Lo llaman los instaladores de macOS, Windows y Linux:
 #   Rscript iniciar.R <carpeta-raiz-del-proyecto>
+#
+# Para que la app funcione siempre igual:
+# - Los paquetes se instalan desde una copia congelada de CRAN (FECHA_CRAN), asi
+#   todos los estudiantes tienen exactamente las mismas versiones, probadas con la app.
+# - Se guardan en una biblioteca privada de BioEstatR. Actualizar paquetes en R
+#   (update.packages, RStudio...) no la toca, y la app no ve otras bibliotecas.
+# - Cada arranque comprueba que todo carga y repara lo que este roto.
+# Para pasar a versiones nuevas: probar la app con otra fecha y cambiar FECHA_CRAN.
+
+FECHA_CRAN <- "2026-12-01"
+PAQUETES <- c("shiny", "bslib", "officer", "readxl", "survival",
+              "ggplot2", "ResourceSelection", "pROC")
 
 invisible(suppressWarnings(Sys.setlocale("LC_ALL", if (.Platform$OS.type == "windows") "Spanish_Spain.utf8" else "en_US.UTF-8")))
-options(repos = c(CRAN = "https://cloud.r-project.org"), encoding = "UTF-8")
+options(encoding = "UTF-8", timeout = max(600, getOption("timeout")))
 
-args <- commandArgs(trailingOnly = TRUE)
-raiz <- normalizePath(args[1])
+raiz <- normalizePath(commandArgs(trailingOnly = TRUE)[1])
 app  <- file.path(raiz, "app")
+tarball <- file.path(app, "BioEstatR_pkg", "BioEstatR_1.1.0.tar.gz")
 
-lib <- Sys.getenv("R_LIBS_USER")
+version_r <- paste(R.version$major, strsplit(R.version$minor, ".", fixed = TRUE)[[1]][1], sep = ".")
+lib <- file.path(tools::R_user_dir("BioEstatR", "data"), paste0("R-", version_r, "_CRAN-", FECHA_CRAN))
 dir.create(lib, recursive = TRUE, showWarnings = FALSE)
-.libPaths(c(lib, .libPaths()))
+.libPaths(c(lib, .Library))
 
-paquetes <- c("shiny", "bslib", "officer", "readxl", "survival",
-              "ggplot2", "ResourceSelection", "pROC")
-faltan <- paquetes[!vapply(paquetes, requireNamespace, logical(1), quietly = TRUE)]
-if (length(faltan)) {
-  cat("Instalando paquetes de R (solo la primera vez):", paste(faltan, collapse = ", "), "\n")
-  install.packages(faltan, lib = lib)
+# Repositorio: la copia congelada si tiene paquetes compilados para esta version de R;
+# si no (por ejemplo, una version de R muy nueva en Mac), CRAN actual.
+congelado <- paste0("https://packagemanager.posit.co/cran/", FECHA_CRAN)
+repo <- NULL
+elegir_repo <- function() {
+  if (!is.null(repo)) return(repo)
+  repo <<- congelado
+  if (.Platform$pkgType != "source") {
+    disp <- tryCatch(available.packages(repos = congelado, type = "binary"), error = function(e) NULL)
+    if (is.null(disp) || !all(PAQUETES %in% rownames(disp))) {
+      cat("Aviso: la copia congelada no tiene paquetes para R", version_r, "en este sistema; se usa CRAN actual.\n")
+      repo <<- "https://cloud.r-project.org"
+    }
+  }
+  repo
 }
 
-if (!requireNamespace("BioEstatR", quietly = TRUE)) {
+base_r <- rownames(installed.packages(.Library, priority = "base"))
+instalados <- function() rownames(installed.packages(lib.loc = lib))
+lista <- file.path(lib, "paquetes-bioestatr.txt")
+
+# Todos los paquetes necesarios, con sus dependencias, se instalan en la biblioteca
+# privada; asi nada depende de lo que haya en la biblioteca general de R.
+necesarios <- function() {
+  if (file.exists(lista)) return(readLines(lista))
+  db <- available.packages(repos = elegir_repo())
+  dep <- tools::package_dependencies(PAQUETES, db = db, recursive = TRUE,
+                                     which = c("Depends", "Imports", "LinkingTo"))
+  setdiff(unique(c(PAQUETES, unlist(dep))), base_r)
+}
+
+# Devuelve los paquetes que no cargan, comprobados en un proceso R aparte
+# para no dejar nada cargado en esta sesion.
+no_cargan <- function(pkgs) {
+  guion <- tempfile(fileext = ".R")
+  writeLines(c("a <- commandArgs(TRUE); .libPaths(c(a[1], .Library))",
+               "for (p in a[-1]) if (!isTRUE(tryCatch({suppressPackageStartupMessages(library(p, character.only = TRUE)); TRUE}, error = function(e) FALSE))) cat(p, '\\n')"),
+             guion)
+  rs <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
+  out <- suppressWarnings(system2(rs, c(shQuote(guion), shQuote(lib), pkgs), stdout = TRUE, stderr = FALSE))
+  unlink(guion)
+  intersect(trimws(out), pkgs)
+}
+
+instalar <- function(pkgs) {
+  if (!length(pkgs)) return(invisible())
+  cat("Instalando", length(pkgs), "paquetes de R...\n")
+  install.packages(pkgs, lib = lib, repos = elegir_repo(), quiet = TRUE)
+}
+instalar_bioestatr <- function() {
   cat("Instalando el paquete BioEstatR...\n")
-  install.packages(file.path(app, "BioEstatR_pkg", "BioEstatR_1.1.0.tar.gz"),
-                   lib = lib, repos = NULL, type = "source")
+  install.packages(tarball, lib = lib, repos = NULL, type = "source", quiet = TRUE)
 }
+completar <- function() {
+  req <- necesarios()
+  instalar(setdiff(req, instalados()))
+  if (!"BioEstatR" %in% instalados()) instalar_bioestatr()
+  req
+}
+
+# 1. Lo que falta (la primera vez: todo).
+if (!file.exists(lista)) cat("Preparando BioEstatR (solo la primera vez; necesita internet).\n")
+req <- completar()
+
+# 2. Lo que esta instalado pero no carga (descarga interrumpida, archivos danados...).
+rotos <- no_cargan(c(PAQUETES, "BioEstatR"))
+if (length(rotos)) {
+  cat("Reparando la instalacion...\n")
+  rotos <- union(rotos, no_cargan(req))
+  unlink(file.path(lib, rotos), recursive = TRUE)
+  req <- completar()
+  rotos <- no_cargan(c(PAQUETES, "BioEstatR"))
+}
+if (length(rotos)) {
+  cat("Reinstalando todo desde cero...\n")
+  unlink(lib, recursive = TRUE); dir.create(lib, recursive = TRUE)
+  req <- completar()
+  rotos <- no_cargan(c(PAQUETES, "BioEstatR"))
+}
+if (length(rotos)) {
+  stop("No se pudieron instalar: ", paste(rotos, collapse = ", "),
+       ". Compruebe la conexion a internet y vuelva a abrir el instalador.", call. = FALSE)
+}
+writeLines(req, lista)
 
 cat("\nBioEstatR se abre en el navegador: http://127.0.0.1:3838\n")
 cat("Para cerrar la aplicacion, cierre esta ventana.\n\n")

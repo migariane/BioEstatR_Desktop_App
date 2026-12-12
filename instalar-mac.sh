@@ -30,7 +30,10 @@ buscar_r() {
 if [ -z "$(buscar_r)" ]; then
   if [ "$(uname -m)" = "arm64" ]; then CARPETA="big-sur-arm64"; ARQ="arm64"; else CARPETA="big-sur-x86_64"; ARQ="x86_64"; fi
   BASE="https://cloud.r-project.org/bin/macosx/$CARPETA/base"
-  PKG="$(curl -fsSL "$BASE/" | grep -o "R-[0-9][0-9.]*-$ARQ\.pkg" | sort -uV | tail -1)"
+  # R 4.5: la version para la que estan probados los paquetes de BioEstatR.
+  LISTA="$(curl -fsSL "$BASE/" | grep -o "R-[0-9][0-9.]*-$ARQ\.pkg" | sort -uV)"
+  PKG="$(echo "$LISTA" | grep "^R-4\.5\." | tail -1)"
+  [ -z "$PKG" ] && PKG="$(echo "$LISTA" | tail -1)"
   if [ -z "$PKG" ]; then
     echo "No se pudo localizar el instalador de R. Descargalo de https://cloud.r-project.org y vuelve a ejecutar este comando."
     exit 1
@@ -53,7 +56,7 @@ mv "$TMP/BioEstatR_Desktop_App-main" "$DESTINO"
 chmod +x "$DESTINO/instaladores/Mac/instalar-bioestatr.command"
 
 # 3. App BioEstatR en Aplicaciones, con su icono.
-echo "[3/3] Creando la app BioEstatR en Aplicaciones..."
+echo "[3/3] Creando la app BioEstatR y su acceso directo en el escritorio..."
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$DESTINO/instaladores/iconos/bioestatr.icns" "$APP/Contents/Resources/bioestatr.icns"
@@ -82,8 +85,15 @@ chmod +x "$APP/Contents/MacOS/BioEstatR"
 codesign --force --deep -s - "$APP" >/dev/null 2>&1 || true
 touch "$APP"
 
+# Acceso directo en el escritorio, con el icono de BioEstatR.
+ESCRITORIO="$HOME/Desktop"
+if [ -d "$ESCRITORIO" ]; then
+  rm -f "$ESCRITORIO/BioEstatR"
+  ln -s "$APP" "$ESCRITORIO/BioEstatR"
+fi
+
 echo
-echo "Listo. BioEstatR esta en tu carpeta Aplicaciones (y en Launchpad)."
+echo "Listo. BioEstatR esta en el escritorio, en Aplicaciones y en Launchpad."
 echo "Ahora se abre por primera vez; tardara unos minutos en instalar los paquetes."
 echo
 "$DESTINO/instaladores/Mac/instalar-bioestatr.command"

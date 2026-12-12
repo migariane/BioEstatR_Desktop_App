@@ -33,6 +33,15 @@ Icon=$RAIZ/instaladores/iconos/bioestatr.png
 Terminal=true
 Categories=Education;Science;
 EOF
+chmod +x "$HOME/.local/share/applications/bioestatr.desktop"
+
+# Acceso directo en el escritorio, con el icono de BioEstatR.
+ESCRITORIO="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
+if [ -d "$ESCRITORIO" ]; then
+  cp "$HOME/.local/share/applications/bioestatr.desktop" "$ESCRITORIO/bioestatr.desktop"
+  chmod +x "$ESCRITORIO/bioestatr.desktop"
+  gio set "$ESCRITORIO/bioestatr.desktop" metadata::trusted true 2>/dev/null
+fi
 
 echo "La primera vez se descargan y compilan los paquetes necesarios (10-15 minutos)."
 echo
