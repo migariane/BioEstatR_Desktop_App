@@ -990,6 +990,8 @@ ui <- navbarPage(
         selectInput("x2_estudio", "Dise\u00f1o del estudio",
           choices = c("Transversal / cohorte" = "T",
                       "Casos y controles" = "C")),
+        checkboxGroupInput("x2_pct", "Porcentajes",
+          choices = c("Por filas" = "F", "Por columnas" = "C", "Del total" = "T")),
         actionButton("x2_go", "Calcular", class = "btn-primary w-100"),
         hr(),
         h5("O usar un dataset"),
@@ -2185,11 +2187,17 @@ server <- function(input, output, session) {
   })
 
   # ---- Tablas 2x2 -----------------------------------------------------------
+  # Porcentajes elegidos (F = filas, C = columnas, T = total) para el argumento `tablas`.
+  x2_tablas <- function() if (length(input$x2_pct)) input$x2_pct else ""
+  x2_tablas_code <- function() {
+    if (length(input$x2_pct)) paste0(",\n         tablas = ", deparse(input$x2_pct)) else ""
+  }
+
   observeEvent(input$x2_go, {
     r <- capturar(tabla2x2(
       o11 = input$x2_o11, o12 = input$x2_o12,
       o21 = input$x2_o21, o22 = input$x2_o22,
-      estudio = input$x2_estudio))
+      estudio = input$x2_estudio, tablas = x2_tablas()))
     ultimo$x2_out <- r$texto
     output$x2_out <- renderText(r$texto)
     output$x2_code <- renderText({
@@ -2197,7 +2205,7 @@ server <- function(input, output, session) {
       paste0("library(BioEstatR)\n",
              "tabla2x2(o11 = ", input$x2_o11, ", o12 = ", input$x2_o12, ",\n",
              "         o21 = ", input$x2_o21, ", o22 = ", input$x2_o22, ",\n",
-             "         estudio = \"", input$x2_estudio, "\")")
+             "         estudio = \"", input$x2_estudio, "\"", x2_tablas_code(), ")")
       })()
       ultimo$x2_code
     })
@@ -2212,14 +2220,14 @@ server <- function(input, output, session) {
     c <- droplevels(as.factor(df[[input$x2_cvar]]))
     validate(need(nlevels(f) == 2 && nlevels(c) == 2,
                   "Ambas variables deben tener exactamente 2 categorias para una tabla 2x2."))
-    r <- capturar(tabla2x2(fvar = f, cvar = c))
+    r <- capturar(tabla2x2(fvar = f, cvar = c, tablas = x2_tablas()))
     ultimo$x2_out <- r$texto
     output$x2_out <- renderText(r$texto)
     output$x2_code <- renderText({
       ultimo$x2_code <- (function() {
       paste0("library(BioEstatR)\n",
              "tabla2x2(fvar = ", code_var(df, input$x2_fvar), ",\n",
-             "         cvar = ", code_var(df, input$x2_cvar), ")")
+             "         cvar = ", code_var(df, input$x2_cvar), x2_tablas_code(), ")")
       })()
       ultimo$x2_code
     })
