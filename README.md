@@ -21,7 +21,9 @@ BioEstatR es una aplicación para hacer bioestadística desde el navegador. Carg
 
 La [guía de instalación](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html) explica cada paso con detalle. En resumen:
 
-**macOS:** abre Terminal, pega este comando y pulsa Intro. Así macOS no muestra el aviso de app no segura y deja BioEstatR en Aplicaciones con su icono.
+**macOS:** [descarga el instalador](https://migariane.github.io/BioEstatR_Desktop_App/descargas/Instalar-BioEstatR-Mac.zip) y ábrelo con doble clic. La primera vez macOS lo bloquea porque no está firmado por Apple: permítelo en Ajustes del Sistema, Privacidad y seguridad, **Abrir igualmente**. El instalador hace el resto y deja BioEstatR en el Dock y en el escritorio.
+
+Si sabes usar Terminal, este comando hace lo mismo sin ningún aviso:
 
 ```bash
 curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | bash
@@ -36,7 +38,7 @@ curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | b
 3. Espera a que termine. La primera vez instala R si hace falta y los paquetes necesarios (de 5 a 10 minutos).
 4. BioEstatR se abre en tu navegador en `http://127.0.0.1:3838`.
 
-Después de la primera vez, BioEstatR se abre con doble clic en su icono del escritorio, en los tres sistemas.
+Después de la primera vez, BioEstatR se abre desde su icono en el escritorio, en los tres sistemas. En Mac también está en el Dock, y en Windows se puede anclar a la barra de tareas.
 
 Los paquetes de R se instalan con versiones fijas, probadas con la app, en una biblioteca propia de BioEstatR. Si actualizas tus paquetes de R o los de otro proyecto, la app no se ve afectada, y si alguno se daña, se repara solo al arrancar.
 
@@ -68,7 +70,9 @@ BioEstatR is an app for doing biostatistics in your browser. Load your data, pic
 
 The [installation guide](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html) covers each step in detail. In short:
 
-**macOS:** open Terminal, paste this command and press Return. This way macOS doesn't show the unsafe app warning, and BioEstatR ends up in Applications with its icon.
+**macOS:** [download the installer](https://migariane.github.io/BioEstatR_Desktop_App/descargas/Instalar-BioEstatR-Mac.zip) and double-click it. The first time, macOS blocks it because it isn't signed by Apple: allow it in System Settings, Privacy & Security, **Open Anyway**. The installer does the rest and puts BioEstatR in the Dock and on the desktop.
+
+If you're comfortable with Terminal, this command does the same without any warning:
 
 ```bash
 curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | bash
@@ -83,7 +87,7 @@ curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | b
 3. Wait for it to finish. The first run installs R if needed, plus the required packages (5 to 10 minutes).
 4. BioEstatR opens in your browser at `http://127.0.0.1:3838`.
 
-After the first run, BioEstatR opens by double-clicking its desktop icon, on all three systems.
+After the first run, BioEstatR opens from its desktop icon on all three systems. On a Mac it is also in the Dock, and on Windows it can be pinned to the taskbar.
 
 R packages are installed at fixed versions, tested with the app, in BioEstatR's own library. Updating your R packages, or those of another project, doesn't affect the app, and a damaged package is repaired automatically at start-up.
 

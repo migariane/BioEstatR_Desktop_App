@@ -111,6 +111,28 @@ if (length(rotos)) {
 }
 writeLines(req, lista)
 
-cat("\nBioEstatR se abre en el navegador: http://127.0.0.1:3838\n")
+httpuv_libre <- function(p) {
+  srv <- tryCatch(httpuv::startServer("127.0.0.1", p, list()), error = function(e) NULL)
+  if (is.null(srv)) return(FALSE)
+  httpuv::stopServer(srv); TRUE
+}
+
+# Puerto: 3838. Si BioEstatR ya esta abierto ahi, se muestra esa copia en el
+# navegador; si lo ocupa otro programa, se usa un puerto libre.
+puerto <- 3838L
+ya_abierto <- function(p) {
+  con <- url(sprintf("http://127.0.0.1:%d/", p))
+  on.exit(try(close(con), silent = TRUE))
+  tryCatch(suppressWarnings(any(grepl("BioEstatR", readLines(con, warn = FALSE)))), error = function(e) NA)
+}
+abierto <- ya_abierto(puerto)
+if (isTRUE(abierto)) {
+  cat("BioEstatR ya esta abierto. Se muestra en el navegador.\n")
+  utils::browseURL(sprintf("http://127.0.0.1:%d/", puerto))
+  quit(save = "no")
+}
+if (identical(abierto, FALSE) || !httpuv_libre(puerto)) puerto <- httpuv::randomPort()
+
+cat(sprintf("\nBioEstatR se abre en el navegador: http://127.0.0.1:%d\n", puerto))
 cat("Para cerrar la aplicacion, cierre esta ventana.\n\n")
-shiny::runApp(app, host = "127.0.0.1", port = 3838, launch.browser = TRUE)
+shiny::runApp(app, host = "127.0.0.1", port = puerto, launch.browser = TRUE)

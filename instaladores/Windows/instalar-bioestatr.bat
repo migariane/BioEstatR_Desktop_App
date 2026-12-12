@@ -26,11 +26,14 @@ if not defined RSCRIPT (
   exit /b 1
 )
 
-rem Acceso directo en el escritorio con el icono de BioEstatR.
+rem Accesos directos con el icono de BioEstatR en el escritorio y en el menu Inicio.
+rem Apuntan a cmd.exe para que Windows permita anclarlos a la barra de tareas.
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\BioEstatR.lnk');" ^
-  "$s.TargetPath='%~f0'; $s.WorkingDirectory='%DIR%'; $s.IconLocation='%RAIZ%\instaladores\iconos\bioestatr.ico';" ^
-  "$s.Description='BioEstatR - Estadistica sin programar'; $s.Save()" >nul 2>&1
+  "$w=New-Object -ComObject WScript.Shell; $q=[char]34;" ^
+  "foreach($d in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){" ^
+  "$s=$w.CreateShortcut($d+'\BioEstatR.lnk'); $s.TargetPath=$env:ComSpec;" ^
+  "$s.Arguments='/c '+$q+$q+'%~f0'+$q+$q; $s.WorkingDirectory='%DIR%';" ^
+  "$s.IconLocation='%RAIZ%\instaladores\iconos\bioestatr.ico'; $s.Description='BioEstatR - Estadistica sin programar'; $s.Save()}" >nul 2>&1
 
 echo Usando R: !RSCRIPT!
 echo La primera vez se descargan los paquetes necesarios (5-10 minutos).

@@ -73,6 +73,8 @@ pre{background:var(--ink);color:#E7EEF8;font:400 .92rem/1.5 var(--mono);padding:
 .copy{position:absolute;top:.55rem;right:.55rem;font:700 .85rem var(--body);background:var(--blue);color:var(--white);border:0;border-radius:8px;padding:.4rem .75rem;cursor:pointer}
 .copy:hover{background:var(--blue-deep)}
 .copy.done{background:#2D7A4F}
+details.alt{margin:.4rem 0 0;border-top:1px solid var(--rule);border-bottom:0}
+details.alt summary{color:var(--blue-deep)}
 .aside{margin:.6rem 0 0;padding:.7rem .9rem;background:var(--tint);border-radius:10px;font-size:.95rem}
 .later{margin:0;padding:1.1rem 0 .4rem;border-top:1px solid var(--rule);color:var(--muted)}
 .later strong{color:var(--ink)}
@@ -135,8 +137,8 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
   <div class="hero">
     <h1 lang="es">Instala BioEstatR en tu ordenador</h1>
     <h1 lang="en">Install BioEstatR on your computer</h1>
-    <p class="lede" lang="es">Elige tu sistema y sigue cuatro pasos. El instalador prepara R, añade los paquetes que faltan y abre la aplicación en tu navegador. Solo se hace una vez; después funciona sin conexión.</p>
-    <p class="lede" lang="en">Pick your system and follow four steps. The installer sets up R, adds any missing packages and opens the app in your browser. You only do this once; after that it works offline.</p>
+    <p class="lede" lang="es">Elige tu sistema y sigue unos pocos pasos. El instalador prepara R, añade los paquetes que faltan y abre la aplicación en tu navegador. Solo se hace una vez; después funciona sin conexión.</p>
+    <p class="lede" lang="en">Pick your system and follow a few steps. The installer sets up R, adds any missing packages and opens the app in your browser. You only do this once; after that it works offline.</p>
 
     <div class="chooser">
       <p lang="es">¿Qué ordenador usas?</p>
@@ -150,25 +152,33 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
   </div>
 
   <div class="panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac">
+    <div class="download">
+      <a class="btn" href="https://migariane.github.io/BioEstatR_Desktop_App/descargas/Instalar-BioEstatR-Mac.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+        <span lang="es">Descargar el instalador</span><span lang="en">Download the installer</span>
+      </a>
+      <p class="note" lang="es">Menos de 1 MB. Para macOS 10.13 o posterior.</p>
+      <p class="note" lang="en">Under 1 MB. For macOS 10.13 or later.</p>
+    </div>
     <ol class="steps">
       <li><span class="arrow"></span>
-        <h3 lang="es">Abre Terminal</h3><h3 lang="en">Open Terminal</h3>
-        <p lang="es">Pulsa <kbd>⌘</kbd> + <kbd>Espacio</kbd>, escribe <strong>Terminal</strong> y pulsa <kbd>Intro</kbd>.</p>
-        <p lang="en">Press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <strong>Terminal</strong> and press <kbd>Return</kbd>.</p>
+        <h3 lang="es">Abre el instalador</h3><h3 lang="en">Open the installer</h3>
+        <p lang="es">En tu carpeta Descargas, haz doble clic en <strong>Instalar BioEstatR</strong> (el icono azul). Si ves un archivo .zip, haz doble clic en él primero.</p>
+        <p lang="en">In your Downloads folder, double-click <strong>Instalar BioEstatR</strong> (the blue icon). If you see a .zip file, double-click it first.</p>
+        <p class="aside" lang="es">macOS avisará de que no puede verificar la app, porque no está firmada por Apple. Pulsa <kbd>OK</kbd> y sigue con el paso 2.</p>
+        <p class="aside" lang="en">macOS will say it can't verify the app, because it isn't signed by Apple. Click <kbd>OK</kbd> and go on to step 2.</p>
       </li>
       <li><span class="arrow"></span>
-        <h3 lang="es">Pega este comando</h3><h3 lang="en">Paste this command</h3>
-        <div class="cmd">
-          <pre><code id="cmd-mac">curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | bash</code></pre>
-          <button type="button" class="copy" data-copy="cmd-mac"><span lang="es">Copiar</span><span lang="en">Copy</span></button>
-        </div>
-        <p lang="es">Pégalo en Terminal con <kbd>⌘</kbd> + <kbd>V</kbd> y pulsa <kbd>Intro</kbd>. Así macOS no muestra el aviso de app no segura.</p>
-        <p lang="en">Paste it into Terminal with <kbd>⌘</kbd> + <kbd>V</kbd> and press <kbd>Return</kbd>. This way macOS doesn't show the unsafe app warning.</p>
+        <h3 lang="es">Permítelo una sola vez</h3><h3 lang="en">Allow it once</h3>
+        <p lang="es">Abre <strong>Ajustes del Sistema</strong> desde el menú Apple, entra en <strong>Privacidad y seguridad</strong> y baja hasta el aviso sobre Instalar BioEstatR. Pulsa <kbd>Abrir igualmente</kbd>, escribe tu contraseña y confirma con <kbd>Abrir igualmente</kbd>.</p>
+        <p lang="en">Open <strong>System Settings</strong> from the Apple menu, go to <strong>Privacy &amp; Security</strong> and scroll down to the notice about Instalar BioEstatR. Click <kbd>Open Anyway</kbd>, enter your password and confirm with <kbd>Open Anyway</kbd>.</p>
+        <p class="aside" lang="es">En macOS 14 o anterior basta con hacer clic derecho sobre Instalar BioEstatR, elegir <kbd>Abrir</kbd> y confirmar.</p>
+        <p class="aside" lang="en">On macOS 14 or earlier, just right-click Instalar BioEstatR, choose <kbd>Open</kbd> and confirm.</p>
       </li>
       <li><span class="arrow"></span>
         <h3 lang="es">Deja que termine</h3><h3 lang="en">Let it finish</h3>
-        <p lang="es">Si no tienes R, se instala la versión oficial y macOS te pide la contraseña de tu ordenador. Al escribirla no se ve nada en pantalla: es normal. La primera vez tarda entre 5 y 10 minutos.</p>
-        <p lang="en">If R is missing, the official version is installed and macOS asks for your computer password. Nothing shows on screen as you type it: that's normal. The first run takes 5 to 10 minutes.</p>
+        <p lang="es">Se abre una ventana que muestra el progreso; no tienes que escribir nada en ella. Si falta R, macOS te pedirá la contraseña en otra ventana para instalarlo. La primera vez tarda entre 5 y 10 minutos.</p>
+        <p lang="en">A window opens showing the progress; you don't need to type anything in it. If R is missing, macOS asks for your password in another window to install it. The first run takes 5 to 10 minutes.</p>
       </li>
       <li>
         <h3 lang="es">Empieza a analizar</h3><h3 lang="en">Start analysing</h3>
@@ -176,8 +186,19 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
         <p lang="en">BioEstatR opens by itself in your browser. Load your data and pick an analysis.</p>
       </li>
     </ol>
-    <p class="later" lang="es"><strong>Las próximas veces:</strong> doble clic en el icono <strong>BioEstatR</strong> del escritorio. También está en Aplicaciones y Launchpad. Para cerrar la app, cierra la ventana de Terminal.</p>
-    <p class="later" lang="en"><strong>Next time:</strong> double-click the <strong>BioEstatR</strong> icon on your desktop. It is also in Applications and Launchpad. To quit the app, close the Terminal window.</p>
+    <p class="later" lang="es"><strong>Las próximas veces:</strong> haz clic en el icono <strong>BioEstatR</strong> del Dock o del escritorio. Para cerrar la app, cierra la ventana de progreso.</p>
+    <p class="later" lang="en"><strong>Next time:</strong> click the <strong>BioEstatR</strong> icon in the Dock or on your desktop. To quit the app, close the progress window.</p>
+    <details class="alt">
+      <summary><span lang="es">¿Sabes usar Terminal? Instálalo sin ningún aviso</span><span lang="en">Comfortable with Terminal? Install without any warning</span></summary>
+      <div>
+        <p lang="es">Abre Terminal (<kbd>⌘</kbd> + <kbd>Espacio</kbd>, escribe Terminal), pega este comando y pulsa <kbd>Intro</kbd>. Hace lo mismo que el instalador, sin el paso 2.</p>
+        <p lang="en">Open Terminal (<kbd>⌘</kbd> + <kbd>Space</kbd>, type Terminal), paste this command and press <kbd>Return</kbd>. It does the same as the installer, without step 2.</p>
+        <div class="cmd">
+          <pre><code id="cmd-mac">curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | bash</code></pre>
+          <button type="button" class="copy" data-copy="cmd-mac"><span lang="es">Copiar</span><span lang="en">Copy</span></button>
+        </div>
+      </div>
+    </details>
   </div>
 
   <div class="panel" role="tabpanel" id="p-win" aria-labelledby="t-win" hidden>
@@ -209,12 +230,12 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
       </li>
       <li>
         <h3 lang="es">Empieza a analizar</h3><h3 lang="en">Start analysing</h3>
-        <p lang="es">BioEstatR se abre en tu navegador y queda un acceso directo <strong>BioEstatR</strong> con este icono en el escritorio.</p>
-        <p lang="en">BioEstatR opens in your browser, and a <strong>BioEstatR</strong> shortcut with this icon is added to your desktop.</p>
+        <p lang="es">BioEstatR se abre en tu navegador y queda un acceso directo <strong>BioEstatR</strong> con su icono en el escritorio y en el menú Inicio.</p>
+        <p lang="en">BioEstatR opens in your browser, and a <strong>BioEstatR</strong> shortcut with its icon is added to your desktop and Start menu.</p>
       </li>
     </ol>
-    <p class="later" lang="es"><strong>Las próximas veces:</strong> doble clic en el acceso directo del escritorio. Para cerrar la app, cierra la ventana negra.</p>
-    <p class="later" lang="en"><strong>Next time:</strong> double-click the desktop shortcut. To quit the app, close the black window.</p>
+    <p class="later" lang="es"><strong>Las próximas veces:</strong> doble clic en el acceso directo del escritorio. Para tenerlo en la barra de tareas, haz clic derecho sobre él y elige <kbd>Anclar a la barra de tareas</kbd>. Para cerrar la app, cierra la ventana negra.</p>
+    <p class="later" lang="en"><strong>Next time:</strong> double-click the desktop shortcut. To keep it on the taskbar, right-click it and choose <kbd>Pin to taskbar</kbd>. To quit the app, close the black window.</p>
   </div>
 
   <div class="panel" role="tabpanel" id="p-lin" aria-labelledby="t-lin" hidden>
@@ -284,9 +305,9 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
       <p lang="en">BioEstatR is already running in another window. Close it, or use the browser tab that's already open.</p></div>
     </details>
     <details>
-      <summary><span lang="es">Prefiero no usar Terminal en el Mac</span><span lang="en">I'd rather not use Terminal on my Mac</span></summary>
-      <div><p lang="es"><a href="https://github.com/migariane/BioEstatR_Desktop_App/archive/refs/heads/main.zip">Descarga el .zip</a>, descomprímelo y abre <strong>Instalar BioEstatR</strong> en <span class="file">instaladores/Mac</span>. macOS lo bloqueará la primera vez porque la app no está firmada por Apple. Para permitirlo, ve a Ajustes del Sistema, Privacidad y seguridad, baja hasta el aviso sobre Instalar BioEstatR y pulsa <kbd>Abrir igualmente</kbd>.</p>
-      <p lang="en"><a href="https://github.com/migariane/BioEstatR_Desktop_App/archive/refs/heads/main.zip">Download the .zip</a>, unzip it and open <strong>Instalar BioEstatR</strong> in <span class="file">instaladores/Mac</span>. macOS will block it the first time because the app isn't signed by Apple. To allow it, go to System Settings, Privacy &amp; Security, scroll to the notice about Instalar BioEstatR and click <kbd>Open Anyway</kbd>.</p></div>
+      <summary><span lang="es">En el Mac no aparece «Abrir igualmente»</span><span lang="en">"Open Anyway" doesn't appear on my Mac</span></summary>
+      <div><p lang="es">El botón solo aparece durante un rato después de intentar abrir el instalador. Haz doble clic otra vez en Instalar BioEstatR, pulsa <kbd>OK</kbd> y vuelve enseguida a Privacidad y seguridad.</p>
+      <p lang="en">The button only shows for a while after you try to open the installer. Double-click Instalar BioEstatR again, click <kbd>OK</kbd> and go straight back to Privacy &amp; Security.</p></div>
     </details>
     <details>
       <summary><span lang="es">R no se instala automáticamente</span><span lang="en">R doesn't install automatically</span></summary>

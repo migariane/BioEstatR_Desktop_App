@@ -38,10 +38,11 @@ if [ -z "$(buscar_r)" ]; then
     echo "No se pudo localizar el instalador de R. Descargalo de https://cloud.r-project.org y vuelve a ejecutar este comando."
     exit 1
   fi
-  echo "[1/3] Instalando R ($PKG). macOS te pedira la contrasena de tu ordenador;"
-  echo "      al escribirla no se ve nada en pantalla, es normal."
+  echo "[1/3] Descargando R ($PKG)..."
   curl -fL --progress-bar -o "$TMP/$PKG" "$BASE/$PKG"
-  sudo installer -pkg "$TMP/$PKG" -target /
+  echo "      Instalando R. macOS te pedira la contrasena de tu ordenador en una ventana."
+  osascript -e "do shell script \"installer -pkg '$TMP/$PKG' -target /\" with administrator privileges with prompt \"BioEstatR necesita instalar R.\"" >/dev/null \
+    || { echo "No se instalo R. Vuelve a ejecutar el instalador e introduce la contrasena."; exit 1; }
 else
   echo "[1/3] R ya esta instalado."
 fi
@@ -88,12 +89,19 @@ touch "$APP"
 # Acceso directo en el escritorio, con el icono de BioEstatR.
 ESCRITORIO="$HOME/Desktop"
 if [ -d "$ESCRITORIO" ]; then
-  rm -f "$ESCRITORIO/BioEstatR"
-  ln -s "$APP" "$ESCRITORIO/BioEstatR"
+  rm -f "$ESCRITORIO/BioEstatR" "$ESCRITORIO/BioEstatR.app"
+  ln -s "$APP" "$ESCRITORIO/BioEstatR.app"
+fi
+
+# Icono en el Dock (solo si aun no esta).
+if ! defaults read com.apple.dock persistent-apps 2>/dev/null | grep -q "BioEstatR.app"; then
+  defaults write com.apple.dock persistent-apps -array-add \
+    "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>file://${APP// /%20}/</string><key>_CFURLStringType</key><integer>15</integer></dict></dict></dict>"
+  killall Dock 2>/dev/null || true
 fi
 
 echo
-echo "Listo. BioEstatR esta en el escritorio, en Aplicaciones y en Launchpad."
+echo "Listo. BioEstatR esta en el Dock, en el escritorio y en Aplicaciones."
 echo "Ahora se abre por primera vez; tardara unos minutos en instalar los paquetes."
 echo
 "$DESTINO/instaladores/Mac/instalar-bioestatr.command"
