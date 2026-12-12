@@ -17,6 +17,20 @@ SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 # graficos de officer: fuentes, png, jpeg, tiff, webp). Solo se instala lo que falta.
 case "$ID $ID_LIKE" in
   *debian*|*ubuntu*)
+    # R de los repositorios de la distribucion suele ser antiguo (Ubuntu 22.04 trae R 4.1).
+    # Los paquetes necesitan R >= 4.4: se usa el repositorio oficial de CRAN, como recomienda R.
+    if ! Rscript -e 'quit(status = getRversion() < "4.4")' >/dev/null 2>&1; then
+      echo "Configurando el repositorio oficial de R (CRAN) para instalar una version actual..."
+      $SUDO apt-get update && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl gnupg || exit 1
+      if [ -n "$UBUNTU_CODENAME" ]; then
+        curl -fsSL https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | $SUDO tee /etc/apt/trusted.gpg.d/cran_ubuntu_key.asc >/dev/null
+        echo "deb https://cloud.r-project.org/bin/linux/ubuntu ${UBUNTU_CODENAME}-cran40/" | $SUDO tee /etc/apt/sources.list.d/cran-r.list >/dev/null
+      elif [ "$ID" = "debian" ]; then
+        curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x95C0FAF38DB3CCAD0C080A7BDC78B2DDEABC47B7" | gpg --dearmor | $SUDO tee /etc/apt/trusted.gpg.d/cran_debian_key.gpg >/dev/null
+        echo "deb https://cloud.r-project.org/bin/linux/debian ${VERSION_CODENAME}-cran40/" | $SUDO tee /etc/apt/sources.list.d/cran-r.list >/dev/null
+      fi
+      $SUDO apt-get update && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y r-base r-base-dev r-recommended || exit 1
+    fi
     PAQ="r-base r-base-dev build-essential libcurl4-openssl-dev libssl-dev libxml2-dev
          libfontconfig1-dev libfreetype-dev libharfbuzz-dev libfribidi-dev libpng-dev
          libjpeg-dev libtiff-dev libwebp-dev zlib1g-dev xdg-utils"
@@ -36,7 +50,7 @@ case "$ID $ID_LIKE" in
     FALTAN=$(for p in $PAQ; do rpm -q "$p" >/dev/null 2>&1 || echo "$p"; done)
     if [ -n "$FALTAN" ]; then
       echo "Instalando librerias del sistema (se pedira su contrasena)..."
-      $SUDO dnf install -y $FALTAN || exit 1
+      $SUDO dnf install -y --refresh $FALTAN || exit 1
     fi ;;
   *suse*)
     PAQ="R-base R-base-devel gcc gcc-c++ gcc-fortran make libcurl-devel libopenssl-devel libxml2-devel
@@ -45,10 +59,10 @@ case "$ID $ID_LIKE" in
     FALTAN=$(for p in $PAQ; do rpm -q "$p" >/dev/null 2>&1 || echo "$p"; done)
     if [ -n "$FALTAN" ]; then
       echo "Instalando librerias del sistema (se pedira su contrasena)..."
-      $SUDO zypper --non-interactive install $FALTAN || exit 1
+      $SUDO zypper --non-interactive refresh && $SUDO zypper --non-interactive install $FALTAN || exit 1
     fi ;;
   *arch*)
-    $SUDO pacman -S --needed --noconfirm r base-devel gcc-fortran curl openssl libxml2 fontconfig \
+    $SUDO pacman -Syu --needed --noconfirm r base-devel gcc-fortran curl openssl libxml2 fontconfig \
       freetype2 harfbuzz fribidi libpng libjpeg-turbo libtiff libwebp xdg-utils || exit 1 ;;
   *)
     if ! command -v Rscript >/dev/null 2>&1; then

@@ -72,7 +72,9 @@ elegir_repo <- function() {
   repo
 }
 
-base_r <- rownames(installed.packages(.Library, priority = "base"))
+# Los paquetes base y recomendados (MASS, Matrix, survival...) vienen con R en la
+# version que le corresponde; no se reinstalan.
+base_r <- rownames(installed.packages(.Library, priority = c("base", "recommended")))
 instalados <- function() rownames(installed.packages(lib.loc = lib))
 lista <- file.path(lib, "paquetes-bioestatr.txt")
 
