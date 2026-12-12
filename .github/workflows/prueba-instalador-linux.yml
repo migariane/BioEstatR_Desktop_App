@@ -24,7 +24,7 @@ jobs:
           - ubuntu:rolling
           - debian:12
           - rockylinux:9
-          - opensuse/leap:15.6
+          - opensuse/leap:16.0
           - fedora:41
     container: ${{ matrix.imagen }}
     steps:
