@@ -1,215 +1,104 @@
-# BioEstatR | Análisis Estadístico sin Código
+<p align="center"><img src="instaladores/iconos/bioestatr.png" width="120" alt="BioEstatR"></p>
 
-**Version 1.0.0** | **MIT License** | **Español · English**
+# BioEstatR Desktop App
+
+Análisis bioestadístico sin escribir código, para macOS, Windows y Linux.
+Biostatistical analysis without writing code, for macOS, Windows and Linux.
+
+**[Guía de instalación / Installation guide](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html)**
+
+Versión 1.0.0 · Licencia MIT
+
+[Español](#español) | [English](#english)
 
 ---
 
-## 🇪🇸 Español
+## Español
 
-### ¿Qué es BioEstatR?
+BioEstatR es una aplicación para hacer bioestadística desde el navegador. Cargas tus datos, eliges el análisis con el ratón y obtienes tablas, gráficos e informes en Word. Está pensada para estudiantes de ciencias de la salud de la Universidad de Granada, pero sirve a cualquiera que quiera usar R sin programar.
 
-BioEstatR es una aplicación web para realizar análisis de bioestadística sin escribir código. Carga tus datos, ejecuta análisis, genera visualizaciones y exporta resultados a Excel. Así de simple.
+### Instalación
 
-**Lo que puedes hacer:**
-- Análisis estadísticos sin tocar código
-- Gráficos profesionales generados automáticamente
-- Reportes reproducibles en Excel
-- Aprender estadística de forma interactiva
-- Interfaz bilingüe (español e inglés)
-- Compatible con macOS, Windows y Linux
+La [guía de instalación](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html) explica cada paso con detalle. En resumen:
 
-### Instalación Rápida
+1. [Descarga el proyecto](https://github.com/migariane/BioEstatR_Desktop_App/archive/refs/heads/main.zip) y descomprímelo.
+2. Abre el instalador de tu sistema:
+   - **macOS:** en `instaladores/Mac`, clic derecho sobre **Instalar BioEstatR** y **Abrir**.
+   - **Windows:** en `instaladores\Windows`, doble clic en `instalar-bioestatr.bat`.
+   - **Linux:** en una terminal, `bash instaladores/Linux/instalar-bioestatr.sh`.
+3. Espera a que termine. La primera vez instala R si hace falta y los paquetes necesarios (de 5 a 10 minutos).
+4. BioEstatR se abre en tu navegador en `http://127.0.0.1:3838`.
 
-#### macOS
-1. Descarga los archivos
-2. Ve a la carpeta `instaladores/Mac`
-3. Haz clic derecho en `instalar-bioestatr.command` y selecciona "Abrir"
-4. Haz clic en "Abrir" en el diálogo de seguridad
-5. Espera 5-10 minutos (la primera vez toma más tiempo)
-6. El navegador se abrirá automáticamente
-
-#### Windows
-1. Descarga los archivos
-2. Ve a la carpeta `instaladores/Windows`
-3. Haz doble clic en `instalar-bioestatr.bat`
-4. Espera 5-10 minutos
-5. El navegador se abrirá automáticamente
-
-#### Linux
-Abre una terminal y ejecuta:
-```bash
-bash instaladores/Linux/instalar-bioestatr.sh
-```
-
-### Después de la Instalación
-
-La aplicación se abre en `http://127.0.0.1:3838`.
-
-El instalador verifica si tienes R instalado, agrega lo necesario e inicia la aplicación. La primera vez toma aproximadamente 5-10 minutos.
-
-### Documentación
-
-Guías disponibles por plataforma:
-- macOS: `instaladores/Mac/LEEME.md`
-- Windows: `instaladores/Windows/LEEME.md`
-- Linux: `instaladores/Linux/LEEME.md`
-
-También hay una guía interactiva que puedes abrir en cualquier navegador:
-```
-GUIA_COMPLETA.html
-```
-Solo haz doble clic. Incluye instrucciones en español e inglés.
+Después de la primera vez, en Windows queda un acceso directo en el escritorio y en Linux una entrada en el menú de aplicaciones, ambos con el icono de BioEstatR. En macOS basta con volver a abrir Instalar BioEstatR.
 
 ### Requisitos
 
-- **Memoria:** 2 GB mínimo (4 GB recomendado)
-- **Espacio en disco:** 500 MB
-- **Conexión:** Necesaria para la instalación, no después
-- **OS:** macOS 10.12+, Windows 10+ o Linux
+macOS 10.13 o posterior, Windows 10 u 11, o una distribución Linux reciente. Unos 500 MB de disco y 2 GB de memoria. Hace falta internet solo la primera vez.
 
-### Soporte
+### Contenido
 
-**Miguel Ángel Luque Fernández**
+| Carpeta | Qué contiene |
+|---|---|
+| `app/` | La aplicación Shiny y el paquete BioEstatR |
+| `instaladores/` | Un instalador por sistema, el script común en R y los iconos |
+| `GUIA_COMPLETA.html` | La guía de instalación bilingüe |
 
-Departamento de Estadística, I.O. y Ciencia de Datos  
-Unidad de Bioestadística, Facultad de Medicina  
-Universidad de Granada
+### Para seguir aprendiendo
 
-Email: mluquefe@ugr.es  
-Website: [maluque.netlify.app](https://maluque.netlify.app)
-
-### Solución de Problemas
-
-Si algo no funciona:
-1. Revisa la guía específica de tu plataforma en `instaladores/`
-2. Asegúrate de tener 2 GB de RAM y 500 MB libres
-3. Intenta reiniciar el instalador
-4. Contacta con soporte si persiste el problema
-
-### Recursos
-
-Aprende más sobre BioEstatR y bioestadística:
-
-**Paquete BioEstatR R**  
-[migariane.github.io/BioEstatR](https://migariane.github.io/BioEstatR/)  
-Paquete R completo con funciones avanzadas para bioestadística. Documentación, tutoriales y ejemplos.
-
-**Matemática Estadística con R** (Libro Open-Access)  
-[migariane.github.io/MatematicaEstadisticaMedicinaR/](https://migariane.github.io/MatematicaEstadisticaMedicinaR/)  
-Textbook comprehensivo para medicina y ciencias de la salud. Cubre conceptos fundamentales de estadística matemática con aplicaciones prácticas en R.
-
-**Bioestadística Aplicada** (Advanced Methods)  
-[migariane.github.io/Bioestadistica/](https://migariane.github.io/Bioestadistica/)  
-Métodos avanzados incluyendo análisis de supervivencia, modelos longitudinales e inferencia causal. Ideal para investigadores avanzados.
-
-### Licencia
-
-MIT License. Ver [LICENSE](LICENSE) para más detalles.
+- **[Paquete BioEstatR](https://migariane.github.io/BioEstatR/)**. Documentación de las rutinas de bioestadística que usa la aplicación, con ejemplos para usarlas directamente en R.
+- **[Matemática Estadística en Medicina con R](https://migariane.github.io/MatematicaEstadisticaMedicinaR/)**. Libro abierto con los fundamentos de probabilidad e inferencia para ciencias de la salud, con código en R.
+- **[Bioestadística](https://migariane.github.io/Bioestadistica/)**. Curso de bioestadística aplicada: descriptiva, contrastes de hipótesis, datos categóricos, regresión y supervivencia.
 
 ---
 
-## 🇬🇧 English
+## English
 
-### What is BioEstatR?
+BioEstatR is an app for doing biostatistics in your browser. Load your data, pick an analysis with the mouse and get tables, plots and Word reports. It was built for health sciences students at the University of Granada, and works for anyone who wants to use R without programming.
 
-BioEstatR is a web application for biostatistical analysis without coding. Load your data, run analyses, generate visualizations, and export results to Excel. That's it.
+### Installation
 
-**What you can do:**
-- Statistical analysis without writing code
-- Professional charts auto-generated
-- Reproducible reports in Excel
-- Learn statistics interactively
-- Bilingual interface (Spanish & English)
-- Works on macOS, Windows, and Linux
+The [installation guide](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html) covers each step in detail. In short:
 
-### Quick Installation
+1. [Download the project](https://github.com/migariane/BioEstatR_Desktop_App/archive/refs/heads/main.zip) and unzip it.
+2. Open the installer for your system:
+   - **macOS:** in `instaladores/Mac`, right-click **Instalar BioEstatR** and choose **Open**.
+   - **Windows:** in `instaladores\Windows`, double-click `instalar-bioestatr.bat`.
+   - **Linux:** in a terminal, run `bash instaladores/Linux/instalar-bioestatr.sh`.
+3. Wait for it to finish. The first run installs R if needed, plus the required packages (5 to 10 minutes).
+4. BioEstatR opens in your browser at `http://127.0.0.1:3838`.
 
-#### macOS
-1. Download the files
-2. Go to the `instaladores/Mac` folder
-3. Right-click `instalar-bioestatr.command` and select "Open"
-4. Click "Open" in the security dialog
-5. Wait 5-10 minutes (first time takes longer)
-6. The browser opens automatically
-
-#### Windows
-1. Download the files
-2. Go to the `instaladores/Windows` folder
-3. Double-click `instalar-bioestatr.bat`
-4. Wait 5-10 minutes
-5. The browser opens automatically
-
-#### Linux
-Open a terminal and run:
-```bash
-bash instaladores/Linux/instalar-bioestatr.sh
-```
-
-### After Installation
-
-The app opens at `http://127.0.0.1:3838`.
-
-The installer checks if you have R installed, adds what's needed, and starts the app. First time takes about 5-10 minutes.
-
-### Documentation
-
-Platform-specific guides:
-- macOS: `instaladores/Mac/LEEME.md`
-- Windows: `instaladores/Windows/LEEME.md`
-- Linux: `instaladores/Linux/LEEME.md`
-
-There's also an interactive guide you can open in any browser:
-```
-GUIA_COMPLETA.html
-```
-Just double-click it. Instructions in Spanish and English included.
+After the first run, Windows gets a desktop shortcut and Linux an applications menu entry, both with the BioEstatR icon. On macOS, just open Instalar BioEstatR again.
 
 ### Requirements
 
-- **Memory:** 2 GB minimum (4 GB recommended)
-- **Disk space:** 500 MB
-- **Internet:** Needed for installation, not after
-- **OS:** macOS 10.12+, Windows 10+, or Linux
+macOS 10.13 or later, Windows 10 or 11, or a recent Linux distribution. About 500 MB of disk space and 2 GB of memory. Internet is only needed the first time.
 
-### Support
+### Contents
 
-**Miguel Ángel Luque Fernández**
+| Folder | What it holds |
+|---|---|
+| `app/` | The Shiny app and the BioEstatR package |
+| `instaladores/` | One installer per system, the shared R script and the icons |
+| `GUIA_COMPLETA.html` | The bilingual installation guide |
 
-Departamento de Estadística, I.O. y Ciencia de Datos  
-Unidad de Bioestadística, Facultad de Medicina  
-Universidad de Granada
+### Keep learning
 
-Email: mluquefe@ugr.es  
-Website: [maluque.netlify.app](https://maluque.netlify.app)
-
-### Troubleshooting
-
-If something doesn't work:
-1. Check the platform-specific guide in `instaladores/` for your OS
-2. Make sure you have 2 GB of RAM and 500 MB free disk space
-3. Try restarting the installer
-4. Contact support if the problem persists
-
-### Resources
-
-Learn more about BioEstatR and biostatistics:
-
-**BioEstatR R Package**  
-[migariane.github.io/BioEstatR](https://migariane.github.io/BioEstatR/)  
-Complete R package with advanced biostatistics functions. Documentation, tutorials, and practical examples.
-
-**Mathematical Statistics with R** (Open-Access Book)  
-[migariane.github.io/MatematicaEstadisticaMedicinaR/](https://migariane.github.io/MatematicaEstadisticaMedicinaR/)  
-Comprehensive textbook for medicine and health sciences. Covers fundamental concepts of mathematical statistics with practical applications in R.
-
-**Advanced Methods for Biostatistics**  
-[migariane.github.io/Bioestadistica/](https://migariane.github.io/Bioestadistica/)  
-Advanced methods including survival analysis, longitudinal models, and causal inference. Ideal for advanced researchers.
-
-### License
-
-MIT License. See [LICENSE](LICENSE) file for details.
+- **[BioEstatR package](https://migariane.github.io/BioEstatR/)**. Documentation for the biostatistics routines behind the app, with examples for using them directly in R.
+- **[Matemática Estadística en Medicina con R](https://migariane.github.io/MatematicaEstadisticaMedicinaR/)**. Open book (in Spanish) covering the foundations of probability and inference for the health sciences, with R code.
+- **[Bioestadística](https://migariane.github.io/Bioestadistica/)**. Applied biostatistics course (in Spanish): descriptive statistics, hypothesis tests, categorical data, regression and survival.
 
 ---
 
-**Version 1.0.0** | Statistical Analysis without Coding | Análisis Estadístico sin Código
+## Autor / Author
+
+**Miguel Ángel Luque Fernández**
+Departamento de Estadística e Investigación Operativa y Ciencia de Datos
+Unidad de Bioestadística, Facultad de Medicina, Universidad de Granada
+
+mluquefe at ugr.es · [maluque.netlify.app](https://maluque.netlify.app)
+
+El icono procede del logo de la aplicación Collider. / The icon is based on the Collider app logo.
+
+## Licencia / License
+
+[MIT](LICENSE)

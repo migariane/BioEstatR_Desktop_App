@@ -1,44 +1,47 @@
 @echo off
-REM BioEstatR Installer for Windows
+rem BioEstatR para Windows: comprueba R, instala lo necesario y abre la aplicacion.
+chcp 65001 >nul
+setlocal EnableDelayedExpansion
+title BioEstatR
 
-setlocal enabledelayedexpansion
+set "DIR=%~dp0"
+for %%I in ("%DIR%..\..") do set "RAIZ=%%~fI"
 
-echo BioEstatR Installer for Windows
-echo ==============================
+echo BioEstatR
+echo Estadistica sin programar - Universidad de Granada
 echo.
 
-REM UTF-8 Support
-chcp 65001 >nul
-
-REM Check if R is installed
-where R >nul 2>nul
-if %ERRORLEVEL% NEQ 0 (
-    echo R is not installed. Please install R from https://cran.r-project.org/
-    pause
-    exit /b 1
-) else (
-    echo R is already installed.
+call :buscar_r
+if not defined RSCRIPT (
+  echo R no esta instalado. Instalandolo con winget...
+  winget install -e --id RProject.R --accept-source-agreements --accept-package-agreements
+  call :buscar_r
+)
+if not defined RSCRIPT (
+  echo.
+  echo No se pudo instalar R automaticamente.
+  echo Se abrira la pagina oficial: instale R y vuelva a ejecutar este archivo.
+  start "" "https://cloud.r-project.org/bin/windows/base/"
+  pause
+  exit /b 1
 )
 
-echo Installing required R packages...
-Rscript.exe - <<EOF
-Sys.setlocale("LC_ALL", "en_US.UTF-8")
+rem Acceso directo en el escritorio con el icono de BioEstatR.
+powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+  "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\BioEstatR.lnk');" ^
+  "$s.TargetPath='%~f0'; $s.WorkingDirectory='%DIR%'; $s.IconLocation='%RAIZ%\instaladores\iconos\bioestatr.ico';" ^
+  "$s.Description='BioEstatR - Estadistica sin programar'; $s.Save()" >nul 2>&1
 
-packages <- c("shiny", "ggplot2", "dplyr", "tidyr", "readxl", "writexl", "DT")
-for (pkg in packages) {
-    if (!require(pkg, character.only = TRUE)) {
-        install.packages(pkg, repos = "https://cran.r-project.org")
-    }
-}
-EOF
-
-echo Starting BioEstatR...
-echo The application will open in your default browser at http://127.0.0.1:3838
+echo Usando R: !RSCRIPT!
+echo La primera vez se descargan los paquetes necesarios (5-10 minutos).
 echo.
-
-REM Navigate to app directory and run Shiny app
-cd /d "%~dp0..\.."
-start http://127.0.0.1:3838
-Rscript.exe app/app.R
-
+"!RSCRIPT!" "%RAIZ%\instaladores\comun\iniciar.R" "%RAIZ%"
 pause
+exit /b
+
+:buscar_r
+set "RSCRIPT="
+for /f "delims=" %%R in ('where Rscript 2^>nul') do if not defined RSCRIPT set "RSCRIPT=%%R"
+if not defined RSCRIPT for /d %%D in ("%ProgramFiles%\R\R-*") do set "RSCRIPT=%%D\bin\Rscript.exe"
+if defined RSCRIPT if not exist "!RSCRIPT!" set "RSCRIPT="
+exit /b

@@ -1,0 +1,6 @@
+#!/bin/bash
+# Abre el instalador en Terminal para que se vea el progreso.
+DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+xattr -dr com.apple.quarantine "$DIR" 2>/dev/null
+chmod +x "$DIR/instalar-bioestatr.command"
+open -a Terminal "$DIR/instalar-bioestatr.command"

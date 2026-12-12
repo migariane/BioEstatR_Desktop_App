@@ -1,64 +1,39 @@
 #!/bin/bash
+# BioEstatR para Linux: comprueba R, instala lo necesario y abre la aplicacion.
 
-# BioEstatR Installer for Linux
+export LANG=C.UTF-8 LC_ALL=C.UTF-8
+DIR="$(cd "$(dirname "$0")" && pwd)"
+RAIZ="$(cd "$DIR/../.." && pwd)"
 
-echo "BioEstatR Installer for Linux"
-echo "============================="
-echo ""
+echo "BioEstatR"
+echo "Estadistica sin programar · Universidad de Granada"
+echo
 
-# Detect Linux distribution
-if [ -f /etc/os-release ]; then
-    . /etc/os-release
-    OS=$ID
-else
-    OS="unknown"
+if ! command -v Rscript >/dev/null 2>&1; then
+  echo "R no esta instalado. Instalandolo (se pedira su contrasena)..."
+  . /etc/os-release 2>/dev/null
+  case "$ID $ID_LIKE" in
+    *debian*|*ubuntu*) sudo apt-get update && sudo apt-get install -y r-base r-base-dev libcurl4-openssl-dev libssl-dev libxml2-dev ;;
+    *fedora*|*rhel*)   sudo dnf install -y R libcurl-devel openssl-devel libxml2-devel ;;
+    *arch*)            sudo pacman -S --noconfirm r ;;
+    *suse*)            sudo zypper install -y R-base R-base-devel ;;
+    *) echo "Instale R desde https://cloud.r-project.org y vuelva a ejecutar este script."; exit 1 ;;
+  esac
 fi
 
-# Check if R is installed
-if ! command -v R &> /dev/null; then
-    echo "R is not installed. Installing..."
-    case "$OS" in
-        ubuntu|debian)
-            sudo apt-get update
-            sudo apt-get install -y r-base r-base-dev
-            ;;
-        fedora|rhel|centos)
-            sudo yum install -y R-core R-core-devel
-            ;;
-        arch)
-            sudo pacman -S r
-            ;;
-        *)
-            echo "Please install R from https://cran.r-project.org/"
-            exit 1
-            ;;
-    esac
-    echo "R installed successfully."
-else
-    echo "R is already installed."
-fi
-
-# Set UTF-8 locale
-export LANG=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
-
-echo "Installing required R packages..."
-Rscript - <<'EOF'
-Sys.setlocale("LC_ALL", "en_US.UTF-8")
-
-packages <- c("shiny", "ggplot2", "dplyr", "tidyr", "readxl", "writexl", "DT")
-for (pkg in packages) {
-    if (!require(pkg, character.only = TRUE)) {
-        install.packages(pkg, repos = "https://cran.r-project.org")
-    }
-}
+# Lanzador en el menu de aplicaciones con el icono de BioEstatR.
+mkdir -p "$HOME/.local/share/applications"
+cat > "$HOME/.local/share/applications/bioestatr.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=BioEstatR
+Comment=Estadistica sin programar
+Exec=bash "$DIR/instalar-bioestatr.sh"
+Icon=$RAIZ/instaladores/iconos/bioestatr.png
+Terminal=true
+Categories=Education;Science;
 EOF
 
-echo "Starting BioEstatR..."
-echo "The application will open in your default browser at http://127.0.0.1:3838"
-echo ""
-
-# Navigate to app directory and run Shiny app
-cd "$(dirname "$0")/../.."
-(sleep 3 && xdg-open "http://127.0.0.1:3838") &
-Rscript app/app.R
+echo "La primera vez se descargan y compilan los paquetes necesarios (10-15 minutos)."
+echo
+Rscript "$RAIZ/instaladores/comun/iniciar.R" "$RAIZ"
