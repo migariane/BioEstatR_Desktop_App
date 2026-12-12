@@ -4,10 +4,9 @@ BioEstatR is a free, open-source statistical analysis application designed for s
 
 ## Installation Guide
 
-**Complete Bilingual Installation Guide (Spanish & English):**  
-[GUIA_COMPLETA.html](https://github.com/migariane/BioEstatR_Desktop_App/blob/main/GUIA_COMPLETA.html)
+**Complete Bilingual Installation Guide (Spanish & English):**
 
-This professional interactive guide includes setup instructions for all platforms.
+[GUIA_COMPLETA.html](https://github.com/migariane/BioEstatR_Desktop_App/blob/main/GUIA_COMPLETA.html) — Interactive professional guide with setup instructions for all platforms (macOS, Windows, Linux)
 
 ## Features
 
@@ -29,7 +28,21 @@ Universidad de Granada
 Email: mluquefe@ugr.es
 Website: [maluque.netlify.app](https://maluque.netlify.app)
 
-## Resources
+## Learning Resources
+
+**BioEstatR R Package**  
+[migariane.github.io/BioEstatR](https://migariane.github.io/BioEstatR/)  
+Complete R package with advanced biostatistics functions. Documentation, tutorials, and practical examples.
+
+**Mathematical Statistics with R** (Open-Access Book)  
+[Zenodo DOI: 10.5281/zenodo.20677785](https://zenodo.org/record/20677785)  
+Comprehensive textbook for medicine and health sciences. Covers fundamental concepts of mathematical statistics with practical applications in R.
+
+**Advanced Methods for Biostatistics**  
+[Zenodo DOI: 10.5281/zenodo.18277805](https://zenodo.org/record/18277805)  
+Advanced methods including survival analysis, longitudinal models, and causal inference. Ideal for advanced researchers.
+
+## Getting Help
 
 Installation Guide: [GUIA_COMPLETA.html](https://github.com/migariane/BioEstatR_Desktop_App/blob/main/GUIA_COMPLETA.html)
 
@@ -37,11 +50,6 @@ Platform-Specific Guides:
 - macOS: instaladores/Mac/LEEME.md
 - Windows: instaladores/Windows/LEEME.md
 - Linux: instaladores/Linux/LEEME.md
-
-Documentation and Learning:
-- BioEstatR Package: [github.com/migariane/BioEstatR](https://github.com/migariane/BioEstatR)
-- Mathematical Statistics with R (open-access): [Zenodo DOI: 10.5281/zenodo.20677785](https://zenodo.org/record/20677785)
-- Advanced Methods for Biostatistics: [Zenodo DOI: 10.5281/zenodo.18277805](https://zenodo.org/record/18277805)
 
 ## License
 

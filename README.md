@@ -89,9 +89,18 @@ Si algo no funciona:
 ### Recursos
 
 Aprende más sobre BioEstatR y bioestadística:
-- **Paquete BioEstatR**: [migariane.github.io/BioEstatR](https://migariane.github.io/BioEstatR/)
-- **Matemática Estadística con R** (libro open-access): [Zenodo DOI: 10.5281/zenodo.20677785](https://zenodo.org/record/20677785)
-- **Bioestadística Aplicada**: [Zenodo DOI: 10.5281/zenodo.18277805](https://zenodo.org/record/18277805)
+
+**Paquete BioEstatR R**  
+[migariane.github.io/BioEstatR](https://migariane.github.io/BioEstatR/)  
+Paquete R completo con funciones avanzadas para bioestadística. Documentación, tutoriales y ejemplos.
+
+**Matemática Estadística con R** (Libro Open-Access)  
+[Zenodo DOI: 10.5281/zenodo.20677785](https://zenodo.org/record/20677785)  
+Textbook comprehensivo para medicina y ciencias de la salud. Cubre conceptos fundamentales de estadística matemática con aplicaciones prácticas en R.
+
+**Bioestadística Aplicada** (Advanced Methods)  
+[Zenodo DOI: 10.5281/zenodo.18277805](https://zenodo.org/record/18277805)  
+Métodos avanzados incluyendo análisis de supervivencia, modelos longitudinales e inferencia causal. Ideal para investigadores avanzados.
 
 ### Licencia
 
@@ -184,9 +193,18 @@ If something doesn't work:
 ### Resources
 
 Learn more about BioEstatR and biostatistics:
-- **BioEstatR Package**: [migariane.github.io/BioEstatR](https://migariane.github.io/BioEstatR/)
-- **Mathematical Statistics with R** (open-access book): [Zenodo DOI: 10.5281/zenodo.20677785](https://zenodo.org/record/20677785)
-- **Advanced Methods for Biostatistics**: [Zenodo DOI: 10.5281/zenodo.18277805](https://zenodo.org/record/18277805)
+
+**BioEstatR R Package**  
+[migariane.github.io/BioEstatR](https://migariane.github.io/BioEstatR/)  
+Complete R package with advanced biostatistics functions. Documentation, tutorials, and practical examples.
+
+**Mathematical Statistics with R** (Open-Access Book)  
+[Zenodo DOI: 10.5281/zenodo.20677785](https://zenodo.org/record/20677785)  
+Comprehensive textbook for medicine and health sciences. Covers fundamental concepts of mathematical statistics with practical applications in R.
+
+**Advanced Methods for Biostatistics**  
+[Zenodo DOI: 10.5281/zenodo.18277805](https://zenodo.org/record/18277805)  
+Advanced methods including survival analysis, longitudinal models, and causal inference. Ideal for advanced researchers.
 
 ### License
 
