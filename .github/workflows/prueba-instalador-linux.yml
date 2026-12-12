@@ -18,8 +18,10 @@ jobs:
       fail-fast: false
       matrix:
         imagen:
+          - ubuntu:26.04
           - ubuntu:24.04
           - ubuntu:22.04
+          - ubuntu:rolling
           - debian:12
           - rockylinux:9
           - opensuse/leap:15.6

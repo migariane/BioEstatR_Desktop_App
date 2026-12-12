@@ -11,26 +11,39 @@ echo "Estadistica sin programar · Universidad de Granada"
 echo
 
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
+
+# Descargas con curl o wget, segun cual tenga el sistema.
+existe_url() { curl -fsI "$1" >/dev/null 2>&1 || wget -q --spider "$1" 2>/dev/null; }
+descargar() { curl -fsSL "$1" 2>/dev/null || wget -qO- "$1"; }
 . /etc/os-release 2>/dev/null
 
 # R y las librerias que necesitan los paquetes (xml2, openssl, curl y los
 # graficos de officer: fuentes, png, jpeg, tiff, webp). Solo se instala lo que falta.
 case "$ID $ID_LIKE" in
   *debian*|*ubuntu*)
-    # R de los repositorios de la distribucion suele ser antiguo (Ubuntu 22.04 trae R 4.1).
-    # Los paquetes necesitan R >= 4.4: se usa el repositorio oficial de CRAN, como recomienda R.
-    if ! Rscript -e 'quit(status = getRversion() < "4.4")' >/dev/null 2>&1; then
+    # R de los repositorios de la distribucion puede ser antiguo (Ubuntu 22.04 trae R 4.1) y los
+    # paquetes necesitan R >= 4.4. Si CRAN publica repositorio para esta version (solo las LTS de
+    # Ubuntu y las estables de Debian), se usa; si no, vale el R de la distribucion, que en esas
+    # versiones ya es reciente.
+    if [ -n "$UBUNTU_CODENAME" ]; then CRAN_APT="https://cloud.r-project.org/bin/linux/ubuntu"; CODIGO="$UBUNTU_CODENAME"
+    else CRAN_APT="https://cloud.r-project.org/bin/linux/debian"; CODIGO="$VERSION_CODENAME"; fi
+    if existe_url "$CRAN_APT/${CODIGO}-cran40/Release"; then CRAN_OK=1; else CRAN_OK=""; fi
+    # Limpia la entrada que un intento anterior pudo dejar para una version sin repositorio en CRAN.
+    if [ -z "$CRAN_OK" ] && [ -f /etc/apt/sources.list.d/cran-r.list ]; then
+      echo "Quitando una configuracion antigua del repositorio de R que no sirve para esta version..."
+      $SUDO rm -f /etc/apt/sources.list.d/cran-r.list
+    fi
+    if [ -n "$CRAN_OK" ] && ! Rscript -e 'quit(status = getRversion() < "4.4")' >/dev/null 2>&1; then
       echo "Configurando el repositorio oficial de R (CRAN) para instalar una version actual..."
       $SUDO apt-get update && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl gnupg || exit 1
+      $SUDO mkdir -p /etc/apt/keyrings
       if [ -n "$UBUNTU_CODENAME" ]; then
-        curl -fsSL https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | $SUDO tee /etc/apt/trusted.gpg.d/cran_ubuntu_key.asc >/dev/null
-        echo "deb https://cloud.r-project.org/bin/linux/ubuntu ${UBUNTU_CODENAME}-cran40/" | $SUDO tee /etc/apt/sources.list.d/cran-r.list >/dev/null
-      elif [ "$ID" = "debian" ]; then
+        descargar https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | $SUDO tee /etc/apt/keyrings/cran_r.asc >/dev/null
+      else
         # Clave publicada por CRAN para sus repositorios de Debian.
-        $SUDO mkdir -p /etc/apt/keyrings
-        curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xBA4EE5DE858FFFA7CFD8563908FC7B745769E9E4" | $SUDO tee /etc/apt/keyrings/cran_debian.asc >/dev/null
-        echo "deb [signed-by=/etc/apt/keyrings/cran_debian.asc] https://cloud.r-project.org/bin/linux/debian ${VERSION_CODENAME}-cran40/" | $SUDO tee /etc/apt/sources.list.d/cran-r.list >/dev/null
+        descargar "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xBA4EE5DE858FFFA7CFD8563908FC7B745769E9E4" | $SUDO tee /etc/apt/keyrings/cran_r.asc >/dev/null
       fi
+      echo "deb [signed-by=/etc/apt/keyrings/cran_r.asc] $CRAN_APT ${CODIGO}-cran40/" | $SUDO tee /etc/apt/sources.list.d/cran-r.list >/dev/null
       $SUDO apt-get update && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y r-base r-base-dev r-recommended || exit 1
     fi
     PAQ="r-base r-base-dev build-essential libcurl4-openssl-dev libssl-dev libxml2-dev
