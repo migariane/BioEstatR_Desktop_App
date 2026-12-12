@@ -251,9 +251,12 @@ estilos_ugr <- tags$style(HTML("
   }
   .ugr-logo-container {
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
   }
+  .zenodo-doi img { height: 20px; width: auto; display: block; }
   .ugr-logo {
     height: 80px;
     width: auto;
@@ -530,7 +533,11 @@ cabecera_ugr <- div(
     column(
       4, class = "ugr-logo-container",
       tags$img(src = "logo-ugr.png", class = "ugr-logo",
-               alt = "Logo Universidad de Granada")
+               alt = "Logo Universidad de Granada"),
+      tags$a(href = "https://doi.org/10.5281/zenodo.25128246", target = "_blank",
+             class = "zenodo-doi",
+             tags$img(src = "zenodo-doi.svg",
+                      alt = "DOI 10.5281/zenodo.25128246 (Zenodo)"))
     )
   )
 )
@@ -548,6 +555,9 @@ pie_ugr <- tags$footer(
          "migariane.github.io/BioEstatR"),
   HTML(" &middot; "),
   tags$a(href = "https://www.ugr.es", target = "_blank", "Universidad de Granada"),
+  HTML(" &middot; "),
+  tags$a(href = "https://doi.org/10.5281/zenodo.25128246", target = "_blank",
+         "DOI 10.5281/zenodo.25128246"),
   tags$br(),
   tags$a(href = "https://maluque.netlify.app", target = "_blank",
          "Miguel \u00c1ngel Luque-Fern\u00e1ndez, BSc \u00b7 MA \u00b7 MSc \u00b7 MPH \u00b7 PhD"),
