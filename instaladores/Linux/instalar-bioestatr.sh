@@ -12,6 +12,12 @@ echo
 
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 
+# apt-get update sin pararse si algun repositorio ajeno falla: se avisa y se sigue con el resto.
+actualizar_apt() {
+  $SUDO apt-get update || echo "Aviso: algun repositorio del sistema no responde; se continua con los demas."
+  return 0
+}
+
 # Descargas con curl o wget, segun cual tenga el sistema.
 existe_url() { curl -fsI "$1" >/dev/null 2>&1 || wget -q --spider "$1" 2>/dev/null; }
 descargar() { curl -fsSL "$1" 2>/dev/null || wget -qO- "$1"; }
@@ -28,14 +34,24 @@ case "$ID $ID_LIKE" in
     if [ -n "$UBUNTU_CODENAME" ]; then CRAN_APT="https://cloud.r-project.org/bin/linux/ubuntu"; CODIGO="$UBUNTU_CODENAME"
     else CRAN_APT="https://cloud.r-project.org/bin/linux/debian"; CODIGO="$VERSION_CODENAME"; fi
     if existe_url "$CRAN_APT/${CODIGO}-cran40/Release"; then CRAN_OK=1; else CRAN_OK=""; fi
-    # Limpia la entrada que un intento anterior pudo dejar para una version sin repositorio en CRAN.
-    if [ -z "$CRAN_OK" ] && [ -f /etc/apt/sources.list.d/cran-r.list ]; then
-      echo "Quitando una configuracion antigua del repositorio de R que no sirve para esta version..."
-      $SUDO rm -f /etc/apt/sources.list.d/cran-r.list
+    # Si CRAN no tiene repositorio para esta version, se desactiva cualquier entrada de R
+    # que apunte a el (de un intento anterior o anadida a mano): sin ella apt deja de fallar
+    # con "no tiene un fichero Release". Se guarda una copia para poder restaurarla.
+    if [ -z "$CRAN_OK" ]; then
+      for f in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+        [ -f "$f" ] && grep -qE "r-project\.org/bin/linux|cran\.rstudio\.com/bin/linux" "$f" || continue
+        echo "Desactivando el repositorio de R que no existe para esta version: $f"
+        $SUDO mv "$f" "$f.desactivado-bioestatr"
+      done
+      if grep -qE "^[^#].*(r-project\.org|cran\.rstudio\.com)/bin/linux" /etc/apt/sources.list 2>/dev/null; then
+        echo "Desactivando el repositorio de R en /etc/apt/sources.list (copia en sources.list.bioestatr)"
+        $SUDO cp /etc/apt/sources.list /etc/apt/sources.list.bioestatr
+        $SUDO sed -i -E '/(r-project\.org|cran\.rstudio\.com)\/bin\/linux/ s/^([^#])/# \1/' /etc/apt/sources.list
+      fi
     fi
     if [ -n "$CRAN_OK" ] && ! Rscript -e 'quit(status = getRversion() < "4.4")' >/dev/null 2>&1; then
       echo "Configurando el repositorio oficial de R (CRAN) para instalar una version actual..."
-      $SUDO apt-get update && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl gnupg || exit 1
+      actualizar_apt && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl gnupg || exit 1
       $SUDO mkdir -p /etc/apt/keyrings
       if [ -n "$UBUNTU_CODENAME" ]; then
         descargar https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | $SUDO tee /etc/apt/keyrings/cran_r.asc >/dev/null
@@ -44,7 +60,7 @@ case "$ID $ID_LIKE" in
         descargar "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xBA4EE5DE858FFFA7CFD8563908FC7B745769E9E4" | $SUDO tee /etc/apt/keyrings/cran_r.asc >/dev/null
       fi
       echo "deb [signed-by=/etc/apt/keyrings/cran_r.asc] $CRAN_APT ${CODIGO}-cran40/" | $SUDO tee /etc/apt/sources.list.d/cran-r.list >/dev/null
-      $SUDO apt-get update && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y r-base r-base-dev r-recommended || exit 1
+      actualizar_apt && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y r-base r-base-dev r-recommended || exit 1
     fi
     PAQ="r-base r-base-dev build-essential libcurl4-openssl-dev libssl-dev libxml2-dev
          libfontconfig1-dev libfreetype-dev libharfbuzz-dev libfribidi-dev libpng-dev
@@ -52,7 +68,7 @@ case "$ID $ID_LIKE" in
     FALTAN=$(for p in $PAQ; do dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "ok installed" || echo "$p"; done)
     if [ -n "$FALTAN" ]; then
       echo "Instalando librerias del sistema (se pedira su contrasena)..."
-      $SUDO apt-get update && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y $FALTAN || exit 1
+      actualizar_apt && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y $FALTAN || exit 1
     fi ;;
   *rhel*|*centos*|*fedora*)
     if [ "$ID" != "fedora" ] && ! rpm -q epel-release >/dev/null 2>&1; then

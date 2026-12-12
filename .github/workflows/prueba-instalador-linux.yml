@@ -35,6 +35,12 @@ jobs:
           elif command -v zypper >/dev/null; then zypper --non-interactive install curl tar gzip
           fi
 
+      - name: Simular un repositorio de R roto (error "no tiene un fichero Release")
+        run: |
+          if command -v apt-get >/dev/null; then
+            echo "deb [trusted=yes] https://cloud.r-project.org/bin/linux/ubuntu codigo-inexistente-cran40/" > /etc/apt/sources.list.d/r-antiguo.list
+          fi
+
       - uses: actions/checkout@v4
 
       - name: Instalar BioEstatR y comprobar que la app arranca
@@ -45,7 +51,9 @@ jobs:
           PID=$!
           for i in $(seq 1 420); do
             if curl -s http://127.0.0.1:3838/ | grep -q "BioEstatR"; then
-              echo "La app responde en http://127.0.0.1:3838"; tail -25 instalacion.log; exit 0
+              echo "La app responde en http://127.0.0.1:3838"; tail -25 instalacion.log
+              grep -E "Desactivando|Aviso: algun repositorio" instalacion.log || true
+              exit 0
             fi
             kill -0 $PID 2>/dev/null || break
             sleep 10
