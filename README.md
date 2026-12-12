@@ -21,15 +21,22 @@ BioEstatR es una aplicación para hacer bioestadística desde el navegador. Carg
 
 La [guía de instalación](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html) explica cada paso con detalle. En resumen:
 
+**macOS:** abre Terminal, pega este comando y pulsa Intro. Así macOS no muestra el aviso de app no segura y deja BioEstatR en Aplicaciones con su icono.
+
+```bash
+curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | bash
+```
+
+**Windows y Linux:**
+
 1. [Descarga el proyecto](https://github.com/migariane/BioEstatR_Desktop_App/archive/refs/heads/main.zip) y descomprímelo.
 2. Abre el instalador de tu sistema:
-   - **macOS:** en `instaladores/Mac`, clic derecho sobre **Instalar BioEstatR** y **Abrir**.
    - **Windows:** en `instaladores\Windows`, doble clic en `instalar-bioestatr.bat`.
    - **Linux:** en una terminal, `bash instaladores/Linux/instalar-bioestatr.sh`.
 3. Espera a que termine. La primera vez instala R si hace falta y los paquetes necesarios (de 5 a 10 minutos).
 4. BioEstatR se abre en tu navegador en `http://127.0.0.1:3838`.
 
-Después de la primera vez, en Windows queda un acceso directo en el escritorio y en Linux una entrada en el menú de aplicaciones, ambos con el icono de BioEstatR. En macOS basta con volver a abrir Instalar BioEstatR.
+Después de la primera vez, en Windows queda un acceso directo en el escritorio y en Linux una entrada en el menú de aplicaciones, ambos con el icono de BioEstatR. En macOS, BioEstatR queda en Aplicaciones y Launchpad.
 
 ### Requisitos
 
@@ -59,15 +66,22 @@ BioEstatR is an app for doing biostatistics in your browser. Load your data, pic
 
 The [installation guide](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html) covers each step in detail. In short:
 
+**macOS:** open Terminal, paste this command and press Return. This way macOS doesn't show the unsafe app warning, and BioEstatR ends up in Applications with its icon.
+
+```bash
+curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | bash
+```
+
+**Windows and Linux:**
+
 1. [Download the project](https://github.com/migariane/BioEstatR_Desktop_App/archive/refs/heads/main.zip) and unzip it.
 2. Open the installer for your system:
-   - **macOS:** in `instaladores/Mac`, right-click **Instalar BioEstatR** and choose **Open**.
    - **Windows:** in `instaladores\Windows`, double-click `instalar-bioestatr.bat`.
    - **Linux:** in a terminal, run `bash instaladores/Linux/instalar-bioestatr.sh`.
 3. Wait for it to finish. The first run installs R if needed, plus the required packages (5 to 10 minutes).
 4. BioEstatR opens in your browser at `http://127.0.0.1:3838`.
 
-After the first run, Windows gets a desktop shortcut and Linux an applications menu entry, both with the BioEstatR icon. On macOS, just open Instalar BioEstatR again.
+After the first run, Windows gets a desktop shortcut and Linux an applications menu entry, both with the BioEstatR icon. On macOS, BioEstatR stays in Applications and Launchpad.
 
 ### Requirements
 

@@ -8,7 +8,7 @@ RAIZ="$(cd "$DIR/../.." && pwd)"
 # Quita la marca de "descargado de internet" para que macOS no bloquee los scripts.
 xattr -dr com.apple.quarantine "$RAIZ" 2>/dev/null
 
-clear
+clear 2>/dev/null
 echo "BioEstatR"
 echo "Estadistica sin programar · Universidad de Granada"
 echo

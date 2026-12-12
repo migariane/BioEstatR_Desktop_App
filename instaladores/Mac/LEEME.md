@@ -1,8 +1,17 @@
 # BioEstatR en macOS
 
-1. Haz clic derecho sobre **Instalar BioEstatR** (el icono azul) y elige **Abrir**.
-2. La primera vez, confirma con **Abrir** en el aviso de seguridad de macOS.
-3. Se abre Terminal con el progreso. Si falta R, se instala con Homebrew o se abre la descarga oficial.
-4. BioEstatR se abre en el navegador en http://127.0.0.1:3838. Para cerrarlo, cierra la ventana de Terminal.
+La forma recomendada, sin avisos de seguridad:
+
+1. Abre Terminal (⌘ + Espacio, escribe Terminal, Intro).
+2. Pega este comando y pulsa Intro:
+
+   curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | bash
+
+3. Si falta R, se instala la versión oficial y macOS pide la contraseña del ordenador.
+4. BioEstatR se abre en el navegador y queda en Aplicaciones y Launchpad con su icono.
+
+Alternativa sin Terminal: abre Instalar BioEstatR desde esta carpeta. macOS lo bloqueará la
+primera vez porque no está firmado por Apple; permítelo en Ajustes del Sistema, Privacidad y
+seguridad, Abrir igualmente.
 
 Guía completa: https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html

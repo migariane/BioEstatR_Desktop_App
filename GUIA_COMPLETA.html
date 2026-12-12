@@ -68,6 +68,11 @@ ol.steps li:last-child::before{background:var(--blue);color:var(--white)}
 .file{font-family:var(--mono);font-size:.9em;background:var(--tint);color:var(--blue-deep);padding:.08em .4em;border-radius:5px;overflow-wrap:anywhere}
 kbd{font-family:var(--body);font-weight:700;font-size:.88em;border:1px solid var(--rule);border-bottom-width:2.5px;border-radius:6px;padding:.05em .45em;background:var(--white)}
 pre{background:var(--ink);color:#E7EEF8;font:400 .92rem/1.5 var(--mono);padding:1rem 1.1rem;border-radius:12px;overflow-x:auto;margin:.6rem 0}
+.cmd{position:relative;margin:.6rem 0}
+.cmd pre{margin:0;padding-right:5.5rem;white-space:pre-wrap;word-break:break-all}
+.copy{position:absolute;top:.55rem;right:.55rem;font:700 .85rem var(--body);background:var(--blue);color:var(--white);border:0;border-radius:8px;padding:.4rem .75rem;cursor:pointer}
+.copy:hover{background:var(--blue-deep)}
+.copy.done{background:#2D7A4F}
 .aside{margin:.6rem 0 0;padding:.7rem .9rem;background:var(--tint);border-radius:10px;font-size:.95rem}
 .later{margin:0;padding:1.1rem 0 .4rem;border-top:1px solid var(--rule);color:var(--muted)}
 .later strong{color:var(--ink)}
@@ -130,8 +135,8 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
   <div class="hero">
     <h1 lang="es">Instala BioEstatR en tu ordenador</h1>
     <h1 lang="en">Install BioEstatR on your computer</h1>
-    <p class="lede" lang="es">Una descarga y un doble clic. El instalador prepara R, añade los paquetes que faltan y abre la aplicación en tu navegador. A partir de la primera vez funciona sin conexión.</p>
-    <p class="lede" lang="en">One download and a double-click. The installer sets up R, adds any missing packages and opens the app in your browser. After the first run it works offline.</p>
+    <p class="lede" lang="es">Elige tu sistema y sigue cuatro pasos. El instalador prepara R, añade los paquetes que faltan y abre la aplicación en tu navegador. Solo se hace una vez; después funciona sin conexión.</p>
+    <p class="lede" lang="en">Pick your system and follow four steps. The installer sets up R, adds any missing packages and opens the app in your browser. You only do this once; after that it works offline.</p>
 
     <div class="chooser">
       <p lang="es">¿Qué ordenador usas?</p>
@@ -145,31 +150,25 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
   </div>
 
   <div class="panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac">
-    <div class="download">
-      <a class="btn" href="https://github.com/migariane/BioEstatR_Desktop_App/archive/refs/heads/main.zip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
-        <span lang="es">Descargar BioEstatR</span><span lang="en">Download BioEstatR</span>
-      </a>
-      <p class="note" lang="es">Archivo .zip de menos de 2 MB. Necesitas macOS 10.13 o posterior.</p>
-      <p class="note" lang="en">A .zip file under 2 MB. Requires macOS 10.13 or later.</p>
-    </div>
     <ol class="steps">
       <li><span class="arrow"></span>
-        <h3 lang="es">Descomprime la descarga</h3><h3 lang="en">Unzip the download</h3>
-        <p lang="es">Haz doble clic en el .zip de tu carpeta Descargas. Aparece la carpeta <span class="file">BioEstatR_Desktop_App-main</span>.</p>
-        <p lang="en">Double-click the .zip in your Downloads folder. A folder named <span class="file">BioEstatR_Desktop_App-main</span> appears.</p>
+        <h3 lang="es">Abre Terminal</h3><h3 lang="en">Open Terminal</h3>
+        <p lang="es">Pulsa <kbd>⌘</kbd> + <kbd>Espacio</kbd>, escribe <strong>Terminal</strong> y pulsa <kbd>Intro</kbd>.</p>
+        <p lang="en">Press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <strong>Terminal</strong> and press <kbd>Return</kbd>.</p>
       </li>
       <li><span class="arrow"></span>
-        <h3 lang="es">Abre el instalador</h3><h3 lang="en">Open the installer</h3>
-        <p lang="es">Entra en <span class="file">instaladores/Mac</span>. Haz clic derecho sobre <strong>Instalar BioEstatR</strong> (el icono azul) y elige <strong>Abrir</strong>.</p>
-        <p lang="en">Go to <span class="file">instaladores/Mac</span>. Right-click <strong>Instalar BioEstatR</strong> (the blue icon) and choose <strong>Open</strong>.</p>
-        <p class="aside" lang="es">La primera vez macOS pregunta si quieres abrir una app descargada de internet. Pulsa <kbd>Abrir</kbd>. Si dice que no puede verificar al desarrollador, ve a Ajustes del Sistema, Privacidad y seguridad, y pulsa <kbd>Abrir igualmente</kbd>.</p>
-        <p class="aside" lang="en">The first time, macOS asks whether to open an app downloaded from the internet. Click <kbd>Open</kbd>. If it says the developer can't be verified, go to System Settings, Privacy &amp; Security, and click <kbd>Open Anyway</kbd>.</p>
+        <h3 lang="es">Pega este comando</h3><h3 lang="en">Paste this command</h3>
+        <div class="cmd">
+          <pre><code id="cmd-mac">curl -fsSL https://migariane.github.io/BioEstatR_Desktop_App/instalar-mac.sh | bash</code></pre>
+          <button type="button" class="copy" data-copy="cmd-mac"><span lang="es">Copiar</span><span lang="en">Copy</span></button>
+        </div>
+        <p lang="es">Pégalo en Terminal con <kbd>⌘</kbd> + <kbd>V</kbd> y pulsa <kbd>Intro</kbd>. Así macOS no muestra el aviso de app no segura.</p>
+        <p lang="en">Paste it into Terminal with <kbd>⌘</kbd> + <kbd>V</kbd> and press <kbd>Return</kbd>. This way macOS doesn't show the unsafe app warning.</p>
       </li>
       <li><span class="arrow"></span>
         <h3 lang="es">Deja que termine</h3><h3 lang="en">Let it finish</h3>
-        <p lang="es">Se abre una ventana de Terminal que muestra el progreso. Si no tienes R, el instalador lo instala con Homebrew o te lleva a la descarga oficial. La primera vez tarda entre 5 y 10 minutos.</p>
-        <p lang="en">A Terminal window opens and shows the progress. If R is missing, the installer installs it with Homebrew or takes you to the official download. The first run takes 5 to 10 minutes.</p>
+        <p lang="es">Si no tienes R, se instala la versión oficial y macOS te pide la contraseña de tu ordenador. Al escribirla no se ve nada en pantalla: es normal. La primera vez tarda entre 5 y 10 minutos.</p>
+        <p lang="en">If R is missing, the official version is installed and macOS asks for your computer password. Nothing shows on screen as you type it: that's normal. The first run takes 5 to 10 minutes.</p>
       </li>
       <li>
         <h3 lang="es">Empieza a analizar</h3><h3 lang="en">Start analysing</h3>
@@ -177,8 +176,8 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
         <p lang="en">BioEstatR opens by itself in your browser. Load your data and pick an analysis.</p>
       </li>
     </ol>
-    <p class="later" lang="es"><strong>Las próximas veces:</strong> doble clic en Instalar BioEstatR. Arrástralo al Dock si quieres tenerlo a mano. Para cerrar la app, cierra la ventana de Terminal.</p>
-    <p class="later" lang="en"><strong>Next time:</strong> double-click Instalar BioEstatR. Drag it to the Dock to keep it handy. To quit the app, close the Terminal window.</p>
+    <p class="later" lang="es"><strong>Las próximas veces:</strong> abre <strong>BioEstatR</strong> desde Aplicaciones o Launchpad, con su icono. Arrástralo al Dock si quieres tenerlo a mano. Para cerrar la app, cierra la ventana de Terminal.</p>
+    <p class="later" lang="en"><strong>Next time:</strong> open <strong>BioEstatR</strong> from Applications or Launchpad, with its icon. Drag it to the Dock to keep it handy. To quit the app, close the Terminal window.</p>
   </div>
 
   <div class="panel" role="tabpanel" id="p-win" aria-labelledby="t-win" hidden>
@@ -285,9 +284,9 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
       <p lang="en">BioEstatR is already running in another window. Close it, or use the browser tab that's already open.</p></div>
     </details>
     <details>
-      <summary><span lang="es">macOS dice que la app está dañada</span><span lang="en">macOS says the app is damaged</span></summary>
-      <div><p lang="es">Es la protección para archivos descargados. Abre Terminal, escribe <span class="file">xattr -dr com.apple.quarantine</span> seguido de un espacio, arrastra la carpeta descargada a la ventana y pulsa <kbd>Intro</kbd>. Después vuelve a abrir el instalador.</p>
-      <p lang="en">This is the protection for downloaded files. Open Terminal, type <span class="file">xattr -dr com.apple.quarantine</span> followed by a space, drag the downloaded folder onto the window and press <kbd>Return</kbd>. Then open the installer again.</p></div>
+      <summary><span lang="es">Prefiero no usar Terminal en el Mac</span><span lang="en">I'd rather not use Terminal on my Mac</span></summary>
+      <div><p lang="es"><a href="https://github.com/migariane/BioEstatR_Desktop_App/archive/refs/heads/main.zip">Descarga el .zip</a>, descomprímelo y abre <strong>Instalar BioEstatR</strong> en <span class="file">instaladores/Mac</span>. macOS lo bloqueará la primera vez porque la app no está firmada por Apple. Para permitirlo, ve a Ajustes del Sistema, Privacidad y seguridad, baja hasta el aviso sobre Instalar BioEstatR y pulsa <kbd>Abrir igualmente</kbd>.</p>
+      <p lang="en"><a href="https://github.com/migariane/BioEstatR_Desktop_App/archive/refs/heads/main.zip">Download the .zip</a>, unzip it and open <strong>Instalar BioEstatR</strong> in <span class="file">instaladores/Mac</span>. macOS will block it the first time because the app isn't signed by Apple. To allow it, go to System Settings, Privacy &amp; Security, scroll to the notice about Instalar BioEstatR and click <kbd>Open Anyway</kbd>.</p></div>
     </details>
     <details>
       <summary><span lang="es">R no se instala automáticamente</span><span lang="en">R doesn't install automatically</span></summary>
@@ -344,6 +343,14 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
   setLang(saved || ((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en'));
   document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang);});});
 
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.copy).textContent;
+      var ok=function(){b.classList.add('done');var es=b.querySelector('[lang=es]'),en=b.querySelector('[lang=en]');es.textContent='Copiado';en.textContent='Copied';setTimeout(function(){b.classList.remove('done');es.textContent='Copiar';en.textContent='Copy';},2000);};
+      var viejo=function(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));var sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');}catch(e){}ok();};
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,viejo);}else{viejo();}
+    });
+  });
   var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
   function select(t,focus){
     tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});

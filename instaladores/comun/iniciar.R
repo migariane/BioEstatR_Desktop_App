@@ -2,7 +2,7 @@
 # Lo llaman los instaladores de macOS, Windows y Linux:
 #   Rscript iniciar.R <carpeta-raiz-del-proyecto>
 
-suppressWarnings(Sys.setlocale("LC_ALL", if (.Platform$OS.type == "windows") "Spanish_Spain.utf8" else "en_US.UTF-8"))
+invisible(suppressWarnings(Sys.setlocale("LC_ALL", if (.Platform$OS.type == "windows") "Spanish_Spain.utf8" else "en_US.UTF-8")))
 options(repos = c(CRAN = "https://cloud.r-project.org"), encoding = "UTF-8")
 
 args <- commandArgs(trailingOnly = TRUE)
