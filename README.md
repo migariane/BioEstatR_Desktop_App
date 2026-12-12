@@ -75,8 +75,8 @@ Departamento de Estadística, I.O. y Ciencia de Datos
 Unidad de Bioestadística, Facultad de Medicina  
 Universidad de Granada
 
-📧 mluquefe@ugr.es  
-🌐 [maluque.netlify.app/project/](https://maluque.netlify.app/project/)
+Email: mluquefe@ugr.es  
+Website: [maluque.netlify.app/project/](https://maluque.netlify.app/project/)
 
 ### Solución de Problemas
 
@@ -170,8 +170,8 @@ Departamento de Estadística, I.O. y Ciencia de Datos
 Unidad de Bioestadística, Facultad de Medicina  
 Universidad de Granada
 
-📧 mluquefe@ugr.es  
-🌐 [maluque.netlify.app/project/](https://maluque.netlify.app/project/)
+Email: mluquefe@ugr.es  
+Website: [maluque.netlify.app/project/](https://maluque.netlify.app/project/)
 
 ### Troubleshooting
 
