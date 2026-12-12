@@ -35,11 +35,11 @@ Website: [maluque.netlify.app](https://maluque.netlify.app)
 Complete R package with advanced biostatistics functions. Documentation, tutorials, and practical examples.
 
 **Mathematical Statistics with R** (Open-Access Book)  
-[migariane.github.io/#books](https://migariane.github.io/#books)  
+[migariane.github.io/MatematicaEstadisticaMedicinaR/](https://migariane.github.io/MatematicaEstadisticaMedicinaR/)  
 Comprehensive textbook for medicine and health sciences. Covers fundamental concepts of mathematical statistics with practical applications in R.
 
 **Advanced Methods for Biostatistics**  
-[migariane.github.io/#books](https://migariane.github.io/#books)  
+[migariane.github.io/Bioestadistica/](https://migariane.github.io/Bioestadistica/)  
 Advanced methods including survival analysis, longitudinal models, and causal inference. Ideal for advanced researchers.
 
 ## Getting Help

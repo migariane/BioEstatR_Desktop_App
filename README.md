@@ -95,11 +95,11 @@ Aprende más sobre BioEstatR y bioestadística:
 Paquete R completo con funciones avanzadas para bioestadística. Documentación, tutoriales y ejemplos.
 
 **Matemática Estadística con R** (Libro Open-Access)  
-[migariane.github.io/#books](https://migariane.github.io/#books)  
+[migariane.github.io/MatematicaEstadisticaMedicinaR/](https://migariane.github.io/MatematicaEstadisticaMedicinaR/)  
 Textbook comprehensivo para medicina y ciencias de la salud. Cubre conceptos fundamentales de estadística matemática con aplicaciones prácticas en R.
 
 **Bioestadística Aplicada** (Advanced Methods)  
-[migariane.github.io/#books](https://migariane.github.io/#books)  
+[migariane.github.io/Bioestadistica/](https://migariane.github.io/Bioestadistica/)  
 Métodos avanzados incluyendo análisis de supervivencia, modelos longitudinales e inferencia causal. Ideal para investigadores avanzados.
 
 ### Licencia
@@ -199,11 +199,11 @@ Learn more about BioEstatR and biostatistics:
 Complete R package with advanced biostatistics functions. Documentation, tutorials, and practical examples.
 
 **Mathematical Statistics with R** (Open-Access Book)  
-[migariane.github.io/#books](https://migariane.github.io/#books)  
+[migariane.github.io/MatematicaEstadisticaMedicinaR/](https://migariane.github.io/MatematicaEstadisticaMedicinaR/)  
 Comprehensive textbook for medicine and health sciences. Covers fundamental concepts of mathematical statistics with practical applications in R.
 
 **Advanced Methods for Biostatistics**  
-[migariane.github.io/#books](https://migariane.github.io/#books)  
+[migariane.github.io/Bioestadistica/](https://migariane.github.io/Bioestadistica/)  
 Advanced methods including survival analysis, longitudinal models, and causal inference. Ideal for advanced researchers.
 
 ### License
