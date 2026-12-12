@@ -95,11 +95,11 @@ Aprende más sobre BioEstatR y bioestadística:
 Paquete R completo con funciones avanzadas para bioestadística. Documentación, tutoriales y ejemplos.
 
 **Matemática Estadística con R** (Libro Open-Access)  
-[Zenodo DOI: 10.5281/zenodo.20677785](https://zenodo.org/record/20677785)  
+[migariane.github.io/mathematical-statistics/](https://migariane.github.io/mathematical-statistics/)  
 Textbook comprehensivo para medicina y ciencias de la salud. Cubre conceptos fundamentales de estadística matemática con aplicaciones prácticas en R.
 
 **Bioestadística Aplicada** (Advanced Methods)  
-[Zenodo DOI: 10.5281/zenodo.18277805](https://zenodo.org/record/18277805)  
+[migariane.github.io/biostatistics-applied/](https://migariane.github.io/biostatistics-applied/)  
 Métodos avanzados incluyendo análisis de supervivencia, modelos longitudinales e inferencia causal. Ideal para investigadores avanzados.
 
 ### Licencia
@@ -199,11 +199,11 @@ Learn more about BioEstatR and biostatistics:
 Complete R package with advanced biostatistics functions. Documentation, tutorials, and practical examples.
 
 **Mathematical Statistics with R** (Open-Access Book)  
-[Zenodo DOI: 10.5281/zenodo.20677785](https://zenodo.org/record/20677785)  
+[migariane.github.io/mathematical-statistics/](https://migariane.github.io/mathematical-statistics/)  
 Comprehensive textbook for medicine and health sciences. Covers fundamental concepts of mathematical statistics with practical applications in R.
 
 **Advanced Methods for Biostatistics**  
-[Zenodo DOI: 10.5281/zenodo.18277805](https://zenodo.org/record/18277805)  
+[migariane.github.io/biostatistics-applied/](https://migariane.github.io/biostatistics-applied/)  
 Advanced methods including survival analysis, longitudinal models, and causal inference. Ideal for advanced researchers.
 
 ### License

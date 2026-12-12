@@ -35,11 +35,11 @@ Website: [maluque.netlify.app](https://maluque.netlify.app)
 Complete R package with advanced biostatistics functions. Documentation, tutorials, and practical examples.
 
 **Mathematical Statistics with R** (Open-Access Book)  
-[Zenodo DOI: 10.5281/zenodo.20677785](https://zenodo.org/record/20677785)  
+[migariane.github.io/mathematical-statistics/](https://migariane.github.io/mathematical-statistics/)  
 Comprehensive textbook for medicine and health sciences. Covers fundamental concepts of mathematical statistics with practical applications in R.
 
 **Advanced Methods for Biostatistics**  
-[Zenodo DOI: 10.5281/zenodo.18277805](https://zenodo.org/record/18277805)  
+[migariane.github.io/biostatistics-applied/](https://migariane.github.io/biostatistics-applied/)  
 Advanced methods including survival analysis, longitudinal models, and causal inference. Ideal for advanced researchers.
 
 ## Getting Help
