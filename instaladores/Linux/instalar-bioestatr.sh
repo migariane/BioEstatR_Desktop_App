@@ -1,5 +1,6 @@
 #!/bin/bash
-# BioEstatR para Linux: comprueba R, instala lo necesario y abre la aplicacion.
+# BioEstatR para Linux: instala R y las librerias del sistema que falten,
+# prepara los paquetes de R y abre la aplicacion.
 
 export LANG=C.UTF-8 LC_ALL=C.UTF-8
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -9,16 +10,55 @@ echo "BioEstatR"
 echo "Estadistica sin programar · Universidad de Granada"
 echo
 
+SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
+. /etc/os-release 2>/dev/null
+
+# R y las librerias que necesitan los paquetes (xml2, openssl, curl y los
+# graficos de officer: fuentes, png, jpeg, tiff, webp). Solo se instala lo que falta.
+case "$ID $ID_LIKE" in
+  *debian*|*ubuntu*)
+    PAQ="r-base r-base-dev build-essential libcurl4-openssl-dev libssl-dev libxml2-dev
+         libfontconfig1-dev libfreetype-dev libharfbuzz-dev libfribidi-dev libpng-dev
+         libjpeg-dev libtiff-dev libwebp-dev zlib1g-dev xdg-utils"
+    FALTAN=$(for p in $PAQ; do dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "ok installed" || echo "$p"; done)
+    if [ -n "$FALTAN" ]; then
+      echo "Instalando librerias del sistema (se pedira su contrasena)..."
+      $SUDO apt-get update && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y $FALTAN || exit 1
+    fi ;;
+  *rhel*|*centos*|*fedora*)
+    if [ "$ID" != "fedora" ] && ! rpm -q epel-release >/dev/null 2>&1; then
+      echo "Activando EPEL, donde esta R para esta distribucion..."
+      $SUDO dnf install -y epel-release dnf-plugins-core && $SUDO dnf config-manager --set-enabled crb || exit 1
+    fi
+    PAQ="R-core R-core-devel gcc gcc-c++ gcc-gfortran make libcurl-devel openssl-devel libxml2-devel
+         fontconfig-devel freetype-devel harfbuzz-devel fribidi-devel libpng-devel
+         libjpeg-turbo-devel libtiff-devel libwebp-devel zlib-devel xdg-utils"
+    FALTAN=$(for p in $PAQ; do rpm -q "$p" >/dev/null 2>&1 || echo "$p"; done)
+    if [ -n "$FALTAN" ]; then
+      echo "Instalando librerias del sistema (se pedira su contrasena)..."
+      $SUDO dnf install -y $FALTAN || exit 1
+    fi ;;
+  *suse*)
+    PAQ="R-base R-base-devel gcc gcc-c++ gcc-fortran make libcurl-devel libopenssl-devel libxml2-devel
+         fontconfig-devel freetype2-devel harfbuzz-devel fribidi-devel libpng16-devel
+         libjpeg8-devel libtiff-devel libwebp-devel zlib-devel xdg-utils"
+    FALTAN=$(for p in $PAQ; do rpm -q "$p" >/dev/null 2>&1 || echo "$p"; done)
+    if [ -n "$FALTAN" ]; then
+      echo "Instalando librerias del sistema (se pedira su contrasena)..."
+      $SUDO zypper --non-interactive install $FALTAN || exit 1
+    fi ;;
+  *arch*)
+    $SUDO pacman -S --needed --noconfirm r base-devel gcc-fortran curl openssl libxml2 fontconfig \
+      freetype2 harfbuzz fribidi libpng libjpeg-turbo libtiff libwebp xdg-utils || exit 1 ;;
+  *)
+    if ! command -v Rscript >/dev/null 2>&1; then
+      echo "Instale R desde https://cloud.r-project.org y vuelva a ejecutar este script."; exit 1
+    fi ;;
+esac
+
 if ! command -v Rscript >/dev/null 2>&1; then
-  echo "R no esta instalado. Instalandolo (se pedira su contrasena)..."
-  . /etc/os-release 2>/dev/null
-  case "$ID $ID_LIKE" in
-    *debian*|*ubuntu*) sudo apt-get update && sudo apt-get install -y r-base r-base-dev libcurl4-openssl-dev libssl-dev libxml2-dev ;;
-    *fedora*|*rhel*)   sudo dnf install -y R libcurl-devel openssl-devel libxml2-devel ;;
-    *arch*)            sudo pacman -S --noconfirm r ;;
-    *suse*)            sudo zypper install -y R-base R-base-devel ;;
-    *) echo "Instale R desde https://cloud.r-project.org y vuelva a ejecutar este script."; exit 1 ;;
-  esac
+  echo "No se pudo instalar R. Instalelo desde https://cloud.r-project.org y vuelva a ejecutar este script."
+  exit 1
 fi
 
 # Lanzador en el menu de aplicaciones con el icono de BioEstatR.
@@ -43,6 +83,6 @@ if [ -d "$ESCRITORIO" ]; then
   gio set "$ESCRITORIO/bioestatr.desktop" metadata::trusted true 2>/dev/null
 fi
 
-echo "La primera vez se descargan y compilan los paquetes necesarios (10-15 minutos)."
+echo "La primera vez se descargan los paquetes necesarios (5-15 minutos)."
 echo
 Rscript "$RAIZ/instaladores/comun/iniciar.R" "$RAIZ"

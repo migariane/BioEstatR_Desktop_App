@@ -30,9 +30,38 @@ dir.create(lib, recursive = TRUE, showWarnings = FALSE)
 # si no (por ejemplo, una version de R muy nueva en Mac), CRAN actual.
 congelado <- paste0("https://packagemanager.posit.co/cran/", FECHA_CRAN)
 repo <- NULL
+
+# En Linux, Posit publica paquetes ya compilados para cada distribucion. Con ellos
+# no hay que compilar nada; si la distribucion no esta cubierta, se compila desde
+# el codigo fuente de la misma fecha (el instalador deja preparadas las librerias).
+repo_linux <- function() {
+  if (Sys.info()[["sysname"]] != "Linux" || !file.exists("/etc/os-release")) return(NULL)
+  os <- readLines("/etc/os-release", warn = FALSE)
+  campo <- function(k) {
+    l <- grep(paste0("^", k, "="), os, value = TRUE)
+    if (length(l)) gsub('"', "", sub("^[^=]*=", "", l[1])) else ""
+  }
+  id <- campo("ID"); similar <- campo("ID_LIKE"); version <- campo("VERSION_ID")
+  distro <- if (nzchar(campo("UBUNTU_CODENAME"))) campo("UBUNTU_CODENAME")
+    else if (id == "debian") campo("VERSION_CODENAME")
+    else if (grepl("rhel|centos|fedora", paste(id, similar)) && id != "fedora" &&
+             sub("\\..*", "", version) == "9") "rhel9"
+    else if (id == "opensuse-leap") paste0("opensuse", gsub(".", "", version, fixed = TRUE))
+    else ""
+  if (!nzchar(distro)) return(NULL)
+  url <- sprintf("https://packagemanager.posit.co/cran/__linux__/%s/%s", distro, FECHA_CRAN)
+  # Posit decide si sirve paquetes compilados segun este identificador de R.
+  options(HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(),
+    paste(getRversion(), R.version["platform"], R.version["arch"], R.version["os"])))
+  ok <- tryCatch(nrow(available.packages(repos = url)) > 0, error = function(e) FALSE)
+  if (ok) { cat("Usando paquetes ya compilados para", distro, "\n"); url } else NULL
+}
+
 elegir_repo <- function() {
   if (!is.null(repo)) return(repo)
   repo <<- congelado
+  linux <- repo_linux()
+  if (!is.null(linux)) { repo <<- linux; return(repo) }
   if (.Platform$pkgType != "source") {
     disp <- tryCatch(available.packages(repos = congelado, type = "binary"), error = function(e) NULL)
     if (is.null(disp) || !all(PAQUETES %in% rownames(disp))) {

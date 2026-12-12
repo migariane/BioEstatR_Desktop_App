@@ -1,0 +1,51 @@
+name: Prueba del instalador de Linux
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "instaladores/Linux/**"
+      - "instaladores/comun/**"
+      - "app/**"
+      - ".github/workflows/prueba-instalador-linux.yml"
+
+jobs:
+  instalar:
+    name: ${{ matrix.imagen }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        imagen:
+          - ubuntu:24.04
+          - ubuntu:22.04
+          - debian:12
+          - rockylinux:9
+          - opensuse/leap:15.6
+          - fedora:41
+    container: ${{ matrix.imagen }}
+    steps:
+      - name: Herramientas basicas del contenedor
+        run: |
+          if command -v apt-get >/dev/null; then apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y curl ca-certificates tar gzip
+          elif command -v dnf >/dev/null; then dnf install -y --allowerasing curl tar gzip procps-ng
+          elif command -v zypper >/dev/null; then zypper --non-interactive install curl tar gzip
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Instalar BioEstatR y comprobar que la app arranca
+        env:
+          R_BROWSER: "true"
+        run: |
+          bash instaladores/Linux/instalar-bioestatr.sh > instalacion.log 2>&1 &
+          PID=$!
+          for i in $(seq 1 420); do
+            if curl -s http://127.0.0.1:3838/ | grep -q "BioEstatR"; then
+              echo "La app responde en http://127.0.0.1:3838"; tail -25 instalacion.log; exit 0
+            fi
+            kill -0 $PID 2>/dev/null || break
+            sleep 10
+          done
+          echo "La app no arranco. Registro de la instalacion:"; tail -120 instalacion.log; exit 1
