@@ -1,0 +1,82 @@
+name: Prueba de los instaladores de Windows y macOS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "instaladores/Windows/**"
+      - "instaladores/Mac/**"
+      - "instaladores/comun/**"
+      - "instalar-mac.sh"
+      - "app/**"
+      - ".github/workflows/prueba-instalador-mac-windows.yml"
+
+jobs:
+  windows:
+    name: Windows (instalar-bioestatr.bat)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+      - name: Ejecutar el instalador y comprobar que la app arranca
+        shell: pwsh
+        env:
+          R_BROWSER: "true"
+        run: |
+          $bat = Join-Path $PWD "instaladores\Windows\instalar-bioestatr.bat"
+          $p = Start-Process -FilePath cmd.exe -ArgumentList "/c `"$bat`" < NUL > instalacion.log 2>&1" -PassThru -WindowStyle Hidden
+          $ok = $false
+          for ($i = 0; $i -lt 240; $i++) {
+            try { if ((Invoke-WebRequest -UseBasicParsing http://127.0.0.1:3838/ -TimeoutSec 5).Content -match "BioEstatR") { $ok = $true; break } } catch {}
+            if ($p.HasExited) { break }
+            Start-Sleep -Seconds 10
+          }
+          Get-Content instalacion.log -Tail 30
+          $lnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "BioEstatR.lnk"
+          if (Test-Path $lnk) {
+            $s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+            "Acceso directo: $($s.TargetPath) $($s.Arguments) | icono: $($s.IconLocation)"
+          } else { "FALTA el acceso directo del escritorio"; $ok = $false }
+          if (-not $ok) { "La app no arranco"; exit 1 }
+          "La app responde en http://127.0.0.1:3838"
+
+  macos:
+    name: macOS (instalar-mac.sh e instalar-bioestatr.command)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+      - name: Instalador por Terminal (comando de la guía)
+        env:
+          R_BROWSER: "true"
+        run: |
+          bash instalar-mac.sh > instalacion.log 2>&1 &
+          for i in $(seq 1 180); do
+            curl -s http://127.0.0.1:3838/ | grep -q BioEstatR && break
+            sleep 10
+          done
+          tail -20 instalacion.log
+          curl -s http://127.0.0.1:3838/ | grep -q BioEstatR || { echo "La app no arranco"; exit 1; }
+          test -d "$HOME/Applications/BioEstatR.app" && echo "App en Aplicaciones: OK"
+          test -L "$HOME/Desktop/BioEstatR.app" && echo "Acceso directo en el escritorio: OK"
+          defaults read com.apple.dock persistent-apps | grep -q BioEstatR.app && echo "Icono en el Dock: OK"
+          pkill -f iniciar.R || true
+      - name: Instalador del .zip (instalar-bioestatr.command)
+        env:
+          R_BROWSER: "true"
+        run: |
+          sleep 3
+          bash instaladores/Mac/instalar-bioestatr.command > zip.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -s http://127.0.0.1:3838/ | grep -q BioEstatR && break
+            sleep 5
+          done
+          tail -10 zip.log
+          curl -s http://127.0.0.1:3838/ | grep -q BioEstatR || { echo "La app no arranco"; exit 1; }
+          echo "La app responde en http://127.0.0.1:3838"
