@@ -14,7 +14,8 @@
 #   Universidad de Granada (UGR)
 # Coautores del paquete BioEstatR:
 #   Pedro Jes\u00fas Femia Marzo, Miguel \u00c1ngel Montero Alonso,
-#   Juan Manuel Melchor Rodr\u00edguez y Pedro Carmona S\u00e1ez
+#   Juan Manuel Melchor Rodr\u00edguez, Pedro Carmona S\u00e1ez y
+#   Manuela Exp\u00f3sito Ruiz
 # =============================================================================
 
 library(shiny)
@@ -521,7 +522,9 @@ cabecera_ugr <- div(
         br(),
         tags$span(style = "color:#cbd5e1;", "Juan Manuel Melchor Rodr\u00edguez"),
         br(),
-        tags$span(style = "color:#cbd5e1;", "Pedro Carmona S\u00e1ez")
+        tags$span(style = "color:#cbd5e1;", "Pedro Carmona S\u00e1ez"),
+        br(),
+        tags$span(style = "color:#cbd5e1;", "Manuela Exp\u00f3sito Ruiz")
       )
     ),
     column(
@@ -554,7 +557,7 @@ pie_ugr <- tags$footer(
          "Matem\u00e1tica, Estad\u00edstica y Medicina con R"),
   tags$br(),
   tags$span(style = "color:#94a3b8;",
-    "Coautores: Pedro Jes\u00fas Femia Marzo, Miguel \u00c1ngel Montero Alonso, Juan Manuel Melchor Rodr\u00edguez y Pedro Carmona S\u00e1ez")
+    "Coautores: Pedro Jes\u00fas Femia Marzo, Miguel \u00c1ngel Montero Alonso, Juan Manuel Melchor Rodr\u00edguez, Pedro Carmona S\u00e1ez y Manuela Exp\u00f3sito Ruiz")
 )
 
 # -----------------------------------------------------------------------------
