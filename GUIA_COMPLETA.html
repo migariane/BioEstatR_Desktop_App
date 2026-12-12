@@ -250,19 +250,19 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
     <ol class="steps">
       <li><span class="arrow"></span>
         <h3 lang="es">Descomprime la descarga</h3><h3 lang="en">Unzip the download</h3>
-        <p lang="es">Extrae el .zip en tu carpeta personal.</p>
-        <p lang="en">Extract the .zip into your home folder.</p>
+        <p lang="es">Extrae el .zip en tu carpeta personal. Se crea la carpeta <span class="file">BioEstatR_Desktop_App-main</span>.</p>
+        <p lang="en">Extract the .zip into your home folder. This creates the folder <span class="file">BioEstatR_Desktop_App-main</span>.</p>
       </li>
       <li><span class="arrow"></span>
         <h3 lang="es">Ejecuta el instalador</h3><h3 lang="en">Run the installer</h3>
-        <p lang="es">Abre una terminal dentro de la carpeta y escribe:</p>
-        <p lang="en">Open a terminal inside the folder and type:</p>
-        <pre><code>bash instaladores/Linux/instalar-bioestatr.sh</code></pre>
+        <p lang="es">Abre una terminal y escribe:</p>
+        <p lang="en">Open a terminal and type:</p>
+        <pre><code>bash ~/BioEstatR_Desktop_App-main/instaladores/Linux/instalar-bioestatr.sh</code></pre>
       </li>
       <li><span class="arrow"></span>
         <h3 lang="es">Deja que termine</h3><h3 lang="en">Let it finish</h3>
-        <p lang="es">Si falta R, se instala con el gestor de paquetes de tu distribución y te pedirá la contraseña. Los paquetes se compilan, así que la primera vez tarda entre 10 y 15 minutos.</p>
-        <p lang="en">If R is missing, it is installed with your distribution's package manager, which asks for your password. Packages are compiled, so the first run takes 10 to 15 minutes.</p>
+        <p lang="es">El instalador te pedirá la contraseña para instalar lo que falte. Si tu R es antiguo (por ejemplo, el de Ubuntu 22.04), instala uno actual desde el repositorio oficial de CRAN. En Ubuntu LTS, Debian, Rocky/Alma 9 y openSUSE usa paquetes ya compilados y tarda unos 5 minutos; en otras versiones los compila y puede tardar de 15 a 30.</p>
+        <p lang="en">The installer asks for your password to install whatever is missing. If your R is old (for example, Ubuntu 22.04's), it installs a current one from CRAN's official repository. On Ubuntu LTS, Debian, Rocky/Alma 9 and openSUSE it uses precompiled packages and takes about 5 minutes; on other versions it compiles them and can take 15 to 30.</p>
       </li>
       <li>
         <h3 lang="es">Empieza a analizar</h3><h3 lang="en">Start analysing</h3>
@@ -308,6 +308,11 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
       <summary><span lang="es">En el Mac no aparece «Abrir igualmente»</span><span lang="en">"Open Anyway" doesn't appear on my Mac</span></summary>
       <div><p lang="es">El botón solo aparece durante un rato después de intentar abrir el instalador. Haz doble clic otra vez en Instalar BioEstatR, pulsa <kbd>OK</kbd> y vuelve enseguida a Privacidad y seguridad.</p>
       <p lang="en">The button only shows for a while after you try to open the installer. Double-click Instalar BioEstatR again, click <kbd>OK</kbd> and go straight back to Privacy &amp; Security.</p></div>
+    </details>
+    <details>
+      <summary><span lang="es">Linux: «no tiene un fichero Release»</span><span lang="en">Linux: "does not have a Release file"</span></summary>
+      <div><p lang="es">Tienes configurado un repositorio de R que no existe para tu versión de Linux. Descarga de nuevo BioEstatR y vuelve a ejecutar el instalador: lo detecta, lo desactiva (guardando una copia) y continúa.</p>
+      <p lang="en">An R repository that doesn't exist for your Linux version is configured. Download BioEstatR again and rerun the installer: it detects it, disables it (keeping a backup) and carries on.</p></div>
     </details>
     <details>
       <summary><span lang="es">R no se instala automáticamente</span><span lang="en">R doesn't install automatically</span></summary>
