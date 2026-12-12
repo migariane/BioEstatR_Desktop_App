@@ -26,8 +26,10 @@ case "$ID $ID_LIKE" in
         curl -fsSL https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | $SUDO tee /etc/apt/trusted.gpg.d/cran_ubuntu_key.asc >/dev/null
         echo "deb https://cloud.r-project.org/bin/linux/ubuntu ${UBUNTU_CODENAME}-cran40/" | $SUDO tee /etc/apt/sources.list.d/cran-r.list >/dev/null
       elif [ "$ID" = "debian" ]; then
-        curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x95C0FAF38DB3CCAD0C080A7BDC78B2DDEABC47B7" | gpg --dearmor | $SUDO tee /etc/apt/trusted.gpg.d/cran_debian_key.gpg >/dev/null
-        echo "deb https://cloud.r-project.org/bin/linux/debian ${VERSION_CODENAME}-cran40/" | $SUDO tee /etc/apt/sources.list.d/cran-r.list >/dev/null
+        # Clave publicada por CRAN para sus repositorios de Debian.
+        $SUDO mkdir -p /etc/apt/keyrings
+        curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xBA4EE5DE858FFFA7CFD8563908FC7B745769E9E4" | $SUDO tee /etc/apt/keyrings/cran_debian.asc >/dev/null
+        echo "deb [signed-by=/etc/apt/keyrings/cran_debian.asc] https://cloud.r-project.org/bin/linux/debian ${VERSION_CODENAME}-cran40/" | $SUDO tee /etc/apt/sources.list.d/cran-r.list >/dev/null
       fi
       $SUDO apt-get update && $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y r-base r-base-dev r-recommended || exit 1
     fi
