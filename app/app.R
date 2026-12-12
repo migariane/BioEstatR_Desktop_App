@@ -156,6 +156,10 @@ etiqueta <- function(x, defecto) {
 # Variables numericas y factores del data.frame activo.
 vars_num <- function(df) names(df)[vapply(df, is.numeric, logical(1))]
 vars_cat <- function(df) names(df)[vapply(df, function(v) is.factor(v) || is.character(v), logical(1))]
+vars_dos_cat <- function(df) {
+  # variables (de cualquier tipo) con exactamente 2 categorias: las que sirven para una tabla 2x2
+  names(df)[vapply(df, function(v) length(unique(stats::na.omit(v))) == 2, logical(1))]
+}
 vars_num_con_cat <- function(df) {
   # numericas con pocos valores distintos: candidatas a variable respuesta 0/1
   names(df)[vapply(df, function(v) {
@@ -988,8 +992,9 @@ ui <- navbarPage(
         numericInput("x2_o21", "Fila 2 - Columna 1", 12, min = 0, step = 1),
         numericInput("x2_o22", "Fila 2 - Columna 2", 23, min = 0, step = 1),
         selectInput("x2_estudio", "Dise\u00f1o del estudio",
-          choices = c("Transversal / cohorte" = "T",
-                      "Casos y controles" = "C")),
+          choices = c("Transversal" = "T",
+                      "Cohortes (prospectivo)" = "P",
+                      "Casos y controles (retrospectivo)" = "R")),
         checkboxGroupInput("x2_pct", "Porcentajes",
           choices = c("Por filas" = "F", "Por columnas" = "C", "Del total" = "T")),
         actionButton("x2_go", "Calcular", class = "btn-primary w-100"),
@@ -1434,19 +1439,16 @@ server <- function(input, output, session) {
   })
 
   output$ui_x2_fvar <- renderUI({
-    df <- datos()
-    cats <- c(vars_cat(df), vars_num_con_cat(df))
-    if (!length(cats)) cats <- names(df)
-    selectInput("x2_fvar", "Variable fila", choices = cats, selected = cats[1])
+    cats <- vars_dos_cat(datos())
+    if (length(cats) < 2)
+      return(p(class = "ayuda", "Los datos cargados no tienen dos variables con exactamente 2 categor\u00edas."))
+    selectInput("x2_fvar", "Variable fila (2 categor\u00edas)", choices = cats, selected = cats[1])
   })
 
   output$ui_x2_cvar <- renderUI({
-    df <- datos()
-    cats <- c(vars_cat(df), vars_num_con_cat(df))
-    if (!length(cats)) cats <- names(df)
-    selectInput("x2_cvar", "Variable columna",
-      choices = cats,
-      selected = if (length(cats) > 1) cats[2] else cats[1])
+    cats <- vars_dos_cat(datos())
+    if (length(cats) < 2) return(NULL)
+    selectInput("x2_cvar", "Variable columna (2 categor\u00edas)", choices = cats, selected = cats[2])
   })
 
   output$ui_rxc_fvar <- renderUI({
@@ -2212,22 +2214,31 @@ server <- function(input, output, session) {
   })
 
   observeEvent(input$x2_go_data, {
-    req(input$x2_fvar, input$x2_cvar)
+    aviso <- function(msg) {
+      ultimo$x2_out <- msg
+      output$x2_out <- renderText(msg)
+      output$x2_code <- renderText("")
+    }
     df <- datos()
-    validate(need(all(c(input$x2_fvar, input$x2_cvar) %in% names(df)),
-                  "Variables no validas."))
+    if (is.null(input$x2_fvar) || is.null(input$x2_cvar) ||
+        !all(c(input$x2_fvar, input$x2_cvar) %in% names(df)))
+      return(aviso("Elija una variable fila y una variable columna de los datos cargados."))
+    if (identical(input$x2_fvar, input$x2_cvar))
+      return(aviso("Elija dos variables distintas para la fila y la columna."))
     f <- droplevels(as.factor(df[[input$x2_fvar]]))
     c <- droplevels(as.factor(df[[input$x2_cvar]]))
-    validate(need(nlevels(f) == 2 && nlevels(c) == 2,
-                  "Ambas variables deben tener exactamente 2 categorias para una tabla 2x2."))
-    r <- capturar(tabla2x2(fvar = f, cvar = c, tablas = x2_tablas()))
+    if (nlevels(f) != 2 || nlevels(c) != 2)
+      return(aviso("Ambas variables deben tener exactamente 2 categor\u00edas para una tabla 2x2. Para m\u00e1s categor\u00edas use la pesta\u00f1a Tablas RxC."))
+    r <- capturar(tabla2x2(fvar = f, cvar = c, estudio = input$x2_estudio,
+                           tablas = x2_tablas()))
     ultimo$x2_out <- r$texto
     output$x2_out <- renderText(r$texto)
     output$x2_code <- renderText({
       ultimo$x2_code <- (function() {
       paste0("library(BioEstatR)\n",
              "tabla2x2(fvar = ", code_var(df, input$x2_fvar), ",\n",
-             "         cvar = ", code_var(df, input$x2_cvar), x2_tablas_code(), ")")
+             "         cvar = ", code_var(df, input$x2_cvar), ",\n",
+             "         estudio = \"", input$x2_estudio, "\"", x2_tablas_code(), ")")
       })()
       ultimo$x2_code
     })
