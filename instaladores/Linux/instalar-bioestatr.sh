@@ -106,19 +106,38 @@ if ! command -v Rscript >/dev/null 2>&1; then
   exit 1
 fi
 
-# Lanzador en el menu de aplicaciones con el icono de BioEstatR.
-mkdir -p "$HOME/.local/share/applications"
+# Lanzador en el menu de aplicaciones con el icono de BioEstatR. El icono se registra en el
+# tema de iconos del usuario para que el menu y el dock lo muestren.
+mkdir -p "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/512x512/apps"
+cp "$RAIZ/instaladores/iconos/bioestatr.png" "$HOME/.local/share/icons/hicolor/512x512/apps/bioestatr.png"
 cat > "$HOME/.local/share/applications/bioestatr.desktop" <<EOF
 [Desktop Entry]
 Type=Application
+Version=1.0
 Name=BioEstatR
+GenericName=Bioestadistica
 Comment=Estadistica sin programar
 Exec=bash "$DIR/instalar-bioestatr.sh"
-Icon=$RAIZ/instaladores/iconos/bioestatr.png
+Icon=bioestatr
 Terminal=true
 Categories=Education;Science;
+Keywords=estadistica;bioestadistica;R;
+StartupNotify=true
 EOF
 chmod +x "$HOME/.local/share/applications/bioestatr.desktop"
+update-desktop-database "$HOME/.local/share/applications" >/dev/null 2>&1
+gtk-update-icon-cache -q -t "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1
+
+# Fija BioEstatR en el dock (Ubuntu y demas escritorios GNOME), si aun no esta.
+if command -v gsettings >/dev/null 2>&1 && gsettings get org.gnome.shell favorite-apps >/dev/null 2>&1; then
+  FAVORITOS="$(gsettings get org.gnome.shell favorite-apps)"
+  case "$FAVORITOS" in
+    *bioestatr.desktop*) ;;
+    "@as []"|"[]") gsettings set org.gnome.shell favorite-apps "['bioestatr.desktop']" ;;
+    *) gsettings set org.gnome.shell favorite-apps "${FAVORITOS%]}, 'bioestatr.desktop']" ;;
+  esac
+  echo "BioEstatR queda fijado en el dock."
+fi
 
 # Acceso directo en el escritorio, con el icono de BioEstatR.
 ESCRITORIO="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"

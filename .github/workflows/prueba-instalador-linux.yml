@@ -30,7 +30,7 @@ jobs:
     steps:
       - name: Herramientas basicas del contenedor
         run: |
-          if command -v apt-get >/dev/null; then apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y curl ca-certificates tar gzip
+          if command -v apt-get >/dev/null; then apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y curl ca-certificates tar gzip desktop-file-utils
           elif command -v dnf >/dev/null; then dnf install -y --allowerasing curl tar gzip procps-ng
           elif command -v zypper >/dev/null; then zypper --non-interactive install curl tar gzip
           fi
@@ -53,6 +53,10 @@ jobs:
             if curl -s http://127.0.0.1:3838/ | grep -q "BioEstatR"; then
               echo "La app responde en http://127.0.0.1:3838"; tail -25 instalacion.log
               grep -E "Desactivando|Aviso: algun repositorio" instalacion.log || true
+              if command -v desktop-file-validate >/dev/null; then
+                desktop-file-validate "$HOME/.local/share/applications/bioestatr.desktop" && echo "Lanzador valido"
+              fi
+              test -f "$HOME/.local/share/icons/hicolor/512x512/apps/bioestatr.png" && echo "Icono registrado"
               exit 0
             fi
             kill -0 $PID 2>/dev/null || break
