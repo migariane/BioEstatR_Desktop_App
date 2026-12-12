@@ -76,7 +76,7 @@ Unidad de Bioestadística, Facultad de Medicina
 Universidad de Granada
 
 Email: mluquefe@ugr.es  
-Website: [maluque.netlify.app/project/](https://maluque.netlify.app/project/)
+Website: [maluque.netlify.app](https://maluque.netlify.app)
 
 ### Solución de Problemas
 
@@ -171,7 +171,7 @@ Unidad de Bioestadística, Facultad de Medicina
 Universidad de Granada
 
 Email: mluquefe@ugr.es  
-Website: [maluque.netlify.app/project/](https://maluque.netlify.app/project/)
+Website: [maluque.netlify.app](https://maluque.netlify.app)
 
 ### Troubleshooting
 

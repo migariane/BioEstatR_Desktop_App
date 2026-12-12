@@ -2,11 +2,12 @@
 
 BioEstatR is a free, open-source statistical analysis application designed for students and professionals who want to perform biostatistical analyses without writing code.
 
-## Getting Started
+## Installation Guide
 
-Installation and Complete Guide: **[GUIA_COMPLETA.html](GUIA_COMPLETA.html)**
+**Complete Bilingual Installation Guide (Spanish & English):**  
+[GUIA_COMPLETA.html](https://github.com/migariane/BioEstatR_Desktop_App/blob/main/GUIA_COMPLETA.html)
 
-Open this file in your browser for comprehensive setup instructions in Spanish and English with interactive navigation.
+This professional interactive guide includes setup instructions for all platforms.
 
 ## Features
 
@@ -26,11 +27,11 @@ Unidad de Bioestadística, Facultad de Medicina
 Universidad de Granada
 
 Email: mluquefe@ugr.es
-Website: [maluque.netlify.app/project/](https://maluque.netlify.app/project/)
+Website: [maluque.netlify.app](https://maluque.netlify.app)
 
 ## Resources
 
-Installation Guide: [GUIA_COMPLETA.html](GUIA_COMPLETA.html)
+Installation Guide: [GUIA_COMPLETA.html](https://github.com/migariane/BioEstatR_Desktop_App/blob/main/GUIA_COMPLETA.html)
 
 Platform-Specific Guides:
 - macOS: instaladores/Mac/LEEME.md
