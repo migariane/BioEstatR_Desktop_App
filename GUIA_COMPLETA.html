@@ -3,9 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instalar BioEstatR · Guía de instalación</title>
-<meta name="description" content="Guía de instalación de BioEstatR para macOS, Windows y Linux. Installation guide in Spanish and English.">
+<title>BioEstatR: bioestadística con R sin programar (Mac, Windows y Linux)</title>
+<meta name="description" content="Instala gratis BioEstatR, la aplicación de Miguel Ángel Luque Fernández (Universidad de Granada) para hacer bioestadística con R sin escribir código.">
 <meta name="author" content="Miguel Ángel Luque Fernández">
+<link rel="alternate" hreflang="es" href="https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html">
+<link rel="alternate" hreflang="en" href="https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BioEstatR">
+<meta property="og:title" content="BioEstatR: bioestadística con R sin programar (Mac, Windows y Linux)">
+<meta property="og:description" content="Instala gratis BioEstatR, la aplicación de Miguel Ángel Luque Fernández (Universidad de Granada) para hacer bioestadística con R sin escribir código.">
+<meta property="og:url" content="https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://migariane.github.io/BioEstatR_Desktop_App/instaladores/iconos/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BioEstatR: bioestadística con R, sin programar. Miguel Ángel Luque Fernández, Universidad de Granada.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html#app",
+   "name": "BioEstatR Desktop App",
+   "alternateName": "BioEstatR",
+   "description": "Instala gratis BioEstatR, la aplicación de Miguel Ángel Luque Fernández (Universidad de Granada) para hacer bioestadística con R sin escribir código.",
+   "url": "https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "macOS 10.13+, Windows 10, Windows 11, Linux",
+   "softwareVersion": "1.0.0",
+   "inLanguage": "es",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "license": "https://opensource.org/license/mit",
+   "image": "https://migariane.github.io/BioEstatR_Desktop_App/instaladores/iconos/social.png",
+   "sameAs": "https://github.com/migariane/BioEstatR_Desktop_App",
+   "author": {
+    "@id": "https://orcid.org/0000-0001-6683-5164"
+   },
+   "creator": {
+    "@id": "https://orcid.org/0000-0001-6683-5164"
+   },
+   "isBasedOn": {
+    "@id": "https://doi.org/10.5281/zenodo.25128246"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://orcid.org/0000-0001-6683-5164",
+   "name": "Miguel Ángel Luque Fernández",
+   "alternateName": [
+    "Miguel Angel Luque-Fernandez",
+    "M. A. Luque-Fernandez"
+   ],
+   "url": "https://maluque.netlify.app",
+   "jobTitle": "Associate Professor of Biostatistics",
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "@id": "https://ror.org/04njjy449",
+    "name": "Universidad de Granada",
+    "url": "https://www.ugr.es"
+   },
+   "sameAs": [
+    "https://orcid.org/0000-0001-6683-5164",
+    "https://scholar.google.com/citations?user=lA11XToAAAAJ",
+    "https://github.com/migariane",
+    "https://migariane.github.io/"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://doi.org/10.5281/zenodo.25128246",
+   "name": "BioEstatR: Biostatistics Routines in R",
+   "programmingLanguage": "R",
+   "url": "https://migariane.github.io/BioEstatR/",
+   "codeRepository": "https://github.com/migariane/BioEstatR",
+   "author": [
+    {
+     "@type": "Person",
+     "@id": "https://orcid.org/0000-0002-1746-5619",
+     "name": "Pedro Femia Marzo",
+     "affiliation": {
+      "@id": "https://ror.org/04njjy449"
+     }
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-6683-5164"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="icon" href="instaladores/iconos/bioestatr.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,6 +196,9 @@ details p{margin:.3rem 0}
 .res a{font:700 1.15rem/1.3 var(--display);letter-spacing:-.01em}
 .res p{margin:.25rem 0 0;color:var(--muted)}
 
+.by{margin:1rem 0 0;color:var(--muted)}
+.cite{margin:.6rem 0 1.25rem;padding:.9rem 1.1rem;background:var(--tint);border-radius:10px;overflow-wrap:anywhere}
+
 footer{margin:4rem 0 0;padding:2.5rem 0 3rem;background:var(--ink);color:#C9D6EA}
 footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:start}
 footer img{width:56px;height:56px;border-radius:14px;background:var(--white)}
@@ -139,6 +238,8 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
     <h1 lang="en">Install BioEstatR on your computer</h1>
     <p class="lede" lang="es">Elige tu sistema y sigue unos pocos pasos. El instalador prepara R, añade los paquetes que faltan y abre la aplicación en tu navegador. Solo se hace una vez; después funciona sin conexión.</p>
     <p class="lede" lang="en">Pick your system and follow a few steps. The installer sets up R, adds any missing packages and opens the app in your browser. You only do this once; after that it works offline.</p>
+    <p class="by" lang="es">Creada por <a href="#h-author">Miguel Ángel Luque Fernández</a>, Universidad de Granada. ¿Prefieres no instalar nada? <a href="https://watzile.shinyapps.io/bioestatr/">Usa la versión en línea</a> con datos que no identifiquen a pacientes.</p>
+    <p class="by" lang="en">Created by <a href="#h-author">Miguel Ángel Luque Fernández</a>, University of Granada. Rather not install anything? <a href="https://watzile.shinyapps.io/bioestatr/">Use the online version</a> (in Spanish) with data that can't identify patients.</p>
 
     <div class="chooser">
       <p lang="es">¿Qué ordenador usas?</p>
@@ -340,6 +441,22 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
         <p lang="en">Applied biostatistics course: descriptive statistics, tests, categorical data, regression and survival.</p></li>
     </ul>
   </section>
+
+  <section aria-labelledby="h-author">
+    <h2 id="h-author"><span lang="es">Autoría y cómo citar</span><span lang="en">Authorship and how to cite</span></h2>
+    <p lang="es"><strong>Miguel Ángel Luque Fernández</strong> es el autor de la aplicación BioEstatR. Es profesor de Bioestadística en la Universidad de Granada y profesor asociado honorario en la London School of Hygiene &amp; Tropical Medicine. Investiga en métodos epidemiológicos, inferencia causal y desigualdades en cáncer.</p>
+    <p lang="en"><strong>Miguel Ángel Luque Fernández</strong> is the author of the BioEstatR app. Associate Professor of Biostatistics at the University of Granada and Honorary Associate Professor at the London School of Hygiene &amp; Tropical Medicine. Research interests: epidemiological methods, causal inference and inequalities in cancer outcomes.</p>
+    <p><a href="https://maluque.netlify.app" rel="author">Web</a> &nbsp; <a href="https://orcid.org/0000-0001-6683-5164" rel="me">ORCID 0000-0001-6683-5164</a> &nbsp; <a href="https://scholar.google.com/citations?user=lA11XToAAAAJ" rel="me">Google Scholar</a> &nbsp; <a href="https://github.com/migariane" rel="me">GitHub</a></p>
+    <p lang="es">Los cálculos los hace el paquete de R BioEstatR, de Pedro Femia Marzo y Miguel Ángel Luque Fernández. La aplicación reconoce además como coautores del paquete a Miguel Ángel Montero Alonso, Juan Manuel Melchor Rodríguez, Pedro Carmona Sáez y Manuela Expósito Ruiz.</p>
+    <p lang="en">The calculations are done by the BioEstatR R package, by Pedro Femia Marzo and Miguel Ángel Luque Fernández. The app also credits Miguel Ángel Montero Alonso, Juan Manuel Melchor Rodríguez, Pedro Carmona Sáez and Manuela Expósito Ruiz as co-authors of the package.</p>
+    <p lang="es">Si usas la aplicación en un trabajo o una publicación, cítala así:</p>
+    <p lang="en">If you use the app in coursework or a publication, cite it as:</p>
+    <p class="cite" lang="es">Luque Fernández, M. Á. (2026). <em>BioEstatR Desktop App</em> (versión 1.0.0) [Software]. Universidad de Granada. <a href="https://github.com/migariane/BioEstatR_Desktop_App">https://github.com/migariane/BioEstatR_Desktop_App</a></p>
+    <p class="cite" lang="en">Luque Fernández, M. Á. (2026). <em>BioEstatR Desktop App</em> (version 1.0.0) [Software]. Universidad de Granada. <a href="https://github.com/migariane/BioEstatR_Desktop_App">https://github.com/migariane/BioEstatR_Desktop_App</a></p>
+    <p lang="es">Y el paquete que hace los cálculos:</p>
+    <p lang="en">And the package that does the calculations:</p>
+    <p class="cite">Femia, P., &amp; Luque Fernández, M. Á. (2026). <em>BioEstatR: Biostatistics Routines in R</em> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25128246">https://doi.org/10.5281/zenodo.25128246</a></p>
+  </section>
 </main>
 
 <footer>
@@ -362,12 +479,19 @@ footer .legal{grid-column:1/-1;font-size:.85rem;color:#8FA2BF;border-top:1px sol
   function setLang(l){
     root.setAttribute('data-lang',l); root.lang=l;
     document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setLang===l));});
-    document.title = l==='es' ? 'Instalar BioEstatR · Guía de instalación' : 'Install BioEstatR · Installation guide';
-    try{localStorage.setItem('bioestatr-lang',l);}catch(e){}
+    document.title = l==='es' ? 'BioEstatR: bioestadística con R sin programar (Mac, Windows y Linux)' : 'BioEstatR: biostatistics with R, no coding (Mac, Windows and Linux)';
+    document.querySelector('meta[name="description"]').content = l==='es' ? 'Instala gratis BioEstatR, la aplicación de Miguel Ángel Luque Fernández (Universidad de Granada) para hacer bioestadística con R sin escribir código.' : 'Install BioEstatR for free: the app by Miguel Ángel Luque Fernández (University of Granada) for doing biostatistics with R without writing code.';
   }
-  var saved=null; try{saved=localStorage.getItem('bioestatr-lang');}catch(e){}
-  setLang(saved || ((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en'));
-  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang);});});
+  // El idioma sale de la URL (?lang=en) o de lo que eligió el usuario, no del navegador:
+  // los buscadores se identifican en inglés e indexaban la guía en español con título en inglés.
+  var pedido=new URLSearchParams(location.search).get('lang'), saved=null;
+  try{saved=localStorage.getItem('bioestatr-idioma');}catch(e){}
+  setLang(pedido==='en'||pedido==='es' ? pedido : saved==='en' ? 'en' : 'es');
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){
+    var l=b.dataset.setLang; setLang(l);
+    try{localStorage.setItem('bioestatr-idioma',l);}catch(e){}
+    try{history.replaceState(null,'',location.pathname+(l==='en'?'?lang=en':'')+location.hash);}catch(e){}
+  });});
 
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(){

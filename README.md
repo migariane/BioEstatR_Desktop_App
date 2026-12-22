@@ -7,7 +7,9 @@ Biostatistical analysis without writing code, for macOS, Windows and Linux.
 
 **[Guía de instalación / Installation guide](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html)**
 
-Versión 1.0.0 · Licencia MIT
+Creada por / Created by **[Miguel Ángel Luque Fernández](https://maluque.netlify.app)**, Universidad de Granada · [ORCID](https://orcid.org/0000-0001-6683-5164)
+
+[Usar en línea sin instalar / Use online](https://watzile.shinyapps.io/bioestatr/) · Versión 1.0.0 · Licencia MIT
 
 [Español](#español) | [English](#english)
 
@@ -68,7 +70,7 @@ BioEstatR is an app for doing biostatistics in your browser. Load your data, pic
 
 ### Installation
 
-The [installation guide](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html) covers each step in detail. In short:
+The [installation guide](https://migariane.github.io/BioEstatR_Desktop_App/GUIA_COMPLETA.html?lang=en) covers each step in detail. In short:
 
 **macOS:** [download the installer](https://migariane.github.io/BioEstatR_Desktop_App/descargas/Instalar-BioEstatR-Mac.zip) and double-click it. The first time, macOS blocks it because it isn't signed by Apple: allow it in System Settings, Privacy & Security, **Open Anyway**. The installer does the rest and puts BioEstatR in the Dock and on the desktop.
 
@@ -117,7 +119,21 @@ macOS 10.13 or later, Windows 10 or 11, or a recent Linux distribution. About 50
 Departamento de Estadística e Investigación Operativa y Ciencia de Datos
 Unidad de Bioestadística, Facultad de Medicina, Universidad de Granada
 
-mluquefe at ugr.es · [maluque.netlify.app](https://maluque.netlify.app)
+mluquefe at ugr.es · [maluque.netlify.app](https://maluque.netlify.app) · [ORCID 0000-0001-6683-5164](https://orcid.org/0000-0001-6683-5164) · [Google Scholar](https://scholar.google.com/citations?user=lA11XToAAAAJ)
+
+Autor de la aplicación. El paquete de R BioEstatR es de Pedro Femia Marzo y Miguel Ángel Luque Fernández; la aplicación reconoce además como coautores del paquete a Miguel Ángel Montero Alonso, Juan Manuel Melchor Rodríguez, Pedro Carmona Sáez y Manuela Expósito Ruiz.
+
+Author of the app. The BioEstatR R package is by Pedro Femia Marzo and Miguel Ángel Luque Fernández; the app also credits the four people named above as co-authors of the package.
+
+## Cómo citar / How to cite
+
+La aplicación / The app:
+
+> Luque Fernández, M. Á. (2026). *BioEstatR Desktop App* (versión 1.0.0) [Software]. Universidad de Granada. https://github.com/migariane/BioEstatR_Desktop_App
+
+El paquete / The package:
+
+> Femia, P., & Luque Fernández, M. Á. (2026). *BioEstatR: Biostatistics Routines in R* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25128246
 
 El icono procede del logo de la aplicación Collider. / The icon is based on the Collider app logo.
 
