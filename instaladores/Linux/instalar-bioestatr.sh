@@ -24,7 +24,8 @@ descargar() { curl -fsSL "$1" 2>/dev/null || wget -qO- "$1"; }
 . /etc/os-release 2>/dev/null
 
 # R y las librerias que necesitan los paquetes (xml2, openssl, curl y los
-# graficos de officer: fuentes, png, jpeg, tiff, webp). Solo se instala lo que falta.
+# graficos de officer: fuentes, png, jpeg, tiff, webp; libuv para fs, que desde su version 2.0
+# ya no se compila sin ella, y sin fs no hay shiny). Solo se instala lo que falta.
 case "$ID $ID_LIKE" in
   *debian*|*ubuntu*)
     # R de los repositorios de la distribucion puede ser antiguo (Ubuntu 22.04 trae R 4.1) y los
@@ -64,7 +65,7 @@ case "$ID $ID_LIKE" in
     fi
     PAQ="r-base r-base-dev build-essential libcurl4-openssl-dev libssl-dev libxml2-dev
          libfontconfig1-dev libfreetype-dev libharfbuzz-dev libfribidi-dev libpng-dev
-         libjpeg-dev libtiff-dev libwebp-dev zlib1g-dev xdg-utils"
+         libjpeg-dev libtiff-dev libwebp-dev zlib1g-dev libuv1-dev xdg-utils"
     FALTAN=$(for p in $PAQ; do dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "ok installed" || echo "$p"; done)
     if [ -n "$FALTAN" ]; then
       echo "Instalando librerias del sistema (se pedira su contrasena)..."
@@ -77,7 +78,7 @@ case "$ID $ID_LIKE" in
     fi
     PAQ="R-core R-core-devel gcc gcc-c++ gcc-gfortran make libcurl-devel openssl-devel libxml2-devel
          fontconfig-devel freetype-devel harfbuzz-devel fribidi-devel libpng-devel
-         libjpeg-turbo-devel libtiff-devel libwebp-devel zlib-devel xdg-utils"
+         libjpeg-turbo-devel libtiff-devel libwebp-devel zlib-devel libuv-devel xdg-utils"
     FALTAN=$(for p in $PAQ; do rpm -q "$p" >/dev/null 2>&1 || echo "$p"; done)
     if [ -n "$FALTAN" ]; then
       echo "Instalando librerias del sistema (se pedira su contrasena)..."
@@ -86,7 +87,7 @@ case "$ID $ID_LIKE" in
   *suse*)
     PAQ="R-base R-base-devel gcc gcc-c++ gcc-fortran make libcurl-devel libopenssl-devel libxml2-devel
          fontconfig-devel freetype2-devel harfbuzz-devel fribidi-devel libpng16-devel
-         libjpeg8-devel libtiff-devel libwebp-devel zlib-devel xdg-utils"
+         libjpeg8-devel libtiff-devel libwebp-devel zlib-devel libuv-devel xdg-utils"
     FALTAN=$(for p in $PAQ; do rpm -q "$p" >/dev/null 2>&1 || echo "$p"; done)
     if [ -n "$FALTAN" ]; then
       echo "Instalando librerias del sistema (se pedira su contrasena)..."
@@ -94,7 +95,7 @@ case "$ID $ID_LIKE" in
     fi ;;
   *arch*)
     $SUDO pacman -Syu --needed --noconfirm r base-devel gcc-fortran curl openssl libxml2 fontconfig \
-      freetype2 harfbuzz fribidi libpng libjpeg-turbo libtiff libwebp xdg-utils || exit 1 ;;
+      freetype2 harfbuzz fribidi libpng libjpeg-turbo libtiff libwebp libuv xdg-utils || exit 1 ;;
   *)
     if ! command -v Rscript >/dev/null 2>&1; then
       echo "Instale R desde https://cloud.r-project.org y vuelva a ejecutar este script."; exit 1
